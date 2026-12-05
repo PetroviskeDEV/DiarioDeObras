@@ -325,6 +325,7 @@ details[open] summary::before{content:"▾ "}
 </style>
 </head>
 <body>
+<script src="abertura.js"></script>
 <div id="app"></div>
 
 <script src="config.js"></script>
@@ -589,6 +590,7 @@ function entrar(e) {
   if (!u.ativo) return toast('Acesso bloqueado. Fale com o gestor.');
   sess = { userId: u.id };
   localStorage.setItem(SESS_KEY, JSON.stringify(sess));
+  if (window.somMaxServ) somMaxServ();
   if (location.hash && location.hash !== '#/') location.hash = '#/'; else render();
 }
 function sair() { sess = null; localStorage.removeItem(SESS_KEY); history.replaceState(null, '', location.pathname); render(); }
@@ -1066,6 +1068,8 @@ function telaAjustes() {
     ${typeof blocoSyncAjustes === 'function' ? blocoSyncAjustes() : ''}
     <div class="sec">Dados</div>
     <div class="list">
+      <a class="li" href="javascript:alternarSom()"><div class="grow"><div class="t">Som da abertura</div><div class="muted small">Toca ao abrir o app neste aparelho</div></div><b class="small" style="color:${somAbertura() ? 'var(--accent)' : 'var(--muted)'}">${somAbertura() ? 'Ligado' : 'Desligado'}</b></a>
+      <a class="li" href="javascript:verAbertura()"><div class="grow"><div class="t">Ver a abertura</div><div class="muted small">Mostra a animação de entrada de novo</div></div>${I.chev}</a>
       <a class="li install" href="javascript:instalar()"><div class="grow"><div class="t">${TXT_INSTALAR}</div><div class="muted small">Cria o ícone na tela inicial</div></div>${I.chev}</a>
       ${admin ? `<a class="li" href="javascript:exportar()"><div class="grow"><div class="t">Exportar backup (JSON)</div><div class="muted small">${uso.toFixed(1)} MB usados neste aparelho</div></div>${I.chev}</a>
       <a class="li" href="javascript:exportarCSV()"><div class="grow"><div class="t">Exportar horas (planilha CSV)</div><div class="muted small">Uma linha por pessoa por dia, com centro de custo</div></div>${I.chev}</a>
@@ -1078,6 +1082,9 @@ function telaAjustes() {
   `, { aba: 'ajustes' });
   if (deferredPrompt) document.body.classList.add('can-install');
 }
+function somAbertura() { return localStorage.getItem('diarioObra.som') !== 'off'; }
+function alternarSom() { localStorage.setItem('diarioObra.som', somAbertura() ? 'off' : 'on'); toast(somAbertura() ? 'Som da abertura ligado' : 'Som da abertura desligado'); render(); }
+function verAbertura() { sessionStorage.removeItem('diarioObra.abertura'); location.reload(); }
 function salvarAjustes(e) { e.preventDefault(); const fd = new FormData(e.target); db.empresa = fd.get('empresa').trim(); db.demo = fd.get('demo') === 'on'; salvar(); toast('Ajustes salvos'); }
 function trocarSenha() {
   const u = eu(), atual = prompt('Senha atual:'); if (atual === null) return;
