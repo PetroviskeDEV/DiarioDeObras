@@ -1,13 +1,13 @@
 {
-  "name": "Diário de Obra",
+  "name": "Diário de Obra · MaxServ",
   "short_name": "Diário de Obra",
-  "description": "Diário de obra, apontamento de horas e acompanhamento de projetos.",
+  "description": "MaxServ — diário de obra, apontamento de horas e acompanhamento de projetos.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#1f2a37",
-  "theme_color": "#1f2a37",
+  "background_color": "#1c1c1e",
+  "theme_color": "#1c1c1e",
   "lang": "pt-BR",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

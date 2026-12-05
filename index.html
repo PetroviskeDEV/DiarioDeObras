@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Diário de Obra</title>
-<meta name="theme-color" content="#1f2a37">
+<title>Diário de Obra · MaxServ</title>
+<meta name="theme-color" content="#1c1c1e">
 <meta name="description" content="Diário de obra, apontamento de horas e acompanhamento de projetos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,8 +19,8 @@
 <style>
 :root{
   --bg:#f4f6f9;--card:#fff;--ink:#0f1b2d;--ink2:#334155;--muted:#64748b;--line:#e3e8ef;--line2:#cfd8e3;
-  --brand:#0e2238;--brand2:#1b3a5c;--brand-ink:#c9d6e5;
-  --accent:#e8751a;--accent-soft:#fdf0e4;--accent-ink:#8a4510;
+  --brand:#1c1c1e;--brand2:#2c2c2e;--brand-ink:#b4b8bf;
+  --accent:#e2231a;--accent-soft:#fdeceb;--accent-ink:#8f1610;
   --ok:#15803d;--ok-bg:#e8f5ec;--warn:#a16207;--warn-bg:#fdf6e3;--bad:#c2410c;--bad2:#b91c1c;--bad-bg:#fdecec;
   --done:#475569;--done-bg:#eef1f5;
   --r:12px;--r-sm:8px;
@@ -63,7 +63,8 @@ main{padding:16px 16px 112px;max-width:1180px;margin:0 auto}
   body{background:var(--bg)}
   .nav{top:0;right:auto;width:var(--side);flex-direction:column;background:var(--brand);border:0;padding:18px 12px;gap:2px}
   .nav .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px;color:#fff;text-decoration:none}
-  .nav .brand img{width:36px;height:36px;border-radius:9px}
+  .nav .brand img.wordmark{width:168px;height:auto;display:block;margin-bottom:6px}
+  .nav .brand small{letter-spacing:.04em;text-transform:uppercase;font-size:11px!important;font-weight:700!important}
   .nav .brand b{display:block;font-size:15px;line-height:1.2}
   .nav .brand small{display:block;color:var(--brand-ink);font-size:12px;font-weight:500}
   .nav a{flex:none;flex-direction:row;gap:12px;padding:10px 12px;border-radius:9px;font-size:14px;color:var(--brand-ink);text-align:left}
@@ -124,12 +125,12 @@ main{padding:16px 16px 112px;max-width:1180px;margin:0 auto}
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .b-ok{color:var(--ok);background:var(--ok-bg)}.b-warn{color:var(--warn);background:var(--warn-bg)}
 .b-bad{color:var(--bad2);background:var(--bad-bg)}.b-done{color:var(--done);background:var(--done-bg)}
-.cc{font-size:12px;font-weight:700;color:var(--brand2);background:#e9f0f7;padding:2px 8px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.01em}
+.cc{font-size:12px;font-weight:700;color:var(--brand2);background:#eceef1;padding:2px 8px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.01em}
 
 /* barras */
 .bar{height:6px;background:#e8edf3;border-radius:99px;position:relative;margin:6px 0 2px}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--brand2);max-width:100%}
-.bar i.acc{background:var(--accent)}
+.bar i.acc{background:#0f766e}
 .bar i.over{background:var(--bad2)}
 .bar .mk{position:absolute;top:-5px;width:2px;height:16px;background:var(--ink);border-radius:2px}
 .bl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
@@ -145,7 +146,7 @@ a.li:hover,label.li:hover{background:#f8fafc}
 .li:last-child{border-bottom:0}
 .li .t{font-weight:600}
 .li>svg:not(.chev){width:20px;height:20px;color:var(--muted)}
-.av{width:36px;height:36px;border-radius:50%;background:#e9f0f7;color:var(--brand2);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.av{width:36px;height:36px;border-radius:50%;background:#eceef1;color:var(--brand2);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
 .day{width:44px;text-align:center;flex:none;border:1px solid var(--line);border-radius:8px;padding:4px 0;line-height:1.1;background:#fafbfc}
 .day b{display:block;font-size:17px}.day span{font-size:10.5px;color:var(--muted);text-transform:uppercase;font-weight:600}
 .chev{color:#a6b1be;flex:none;width:18px;height:18px}
@@ -155,7 +156,7 @@ a.li:hover,label.li:hover{background:#f8fafc}
 label.f{display:block;margin-bottom:14px}
 label.f>span{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:6px}
 .in,select.in,textarea.in{width:100%;border:1px solid var(--line2);background:#fff;border-radius:var(--r-sm);padding:10px 12px;outline:none;transition:border-color .15s,box-shadow .15s}
-.in:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(27,58,92,.12)}
+.in:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(28,28,30,.1)}
 textarea.in{min-height:100px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--r-sm);padding:11px 18px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff;text-decoration:none;transition:filter .15s,background .15s}
@@ -167,7 +168,7 @@ textarea.in{min-height:100px;resize:vertical}
 .btn.dark{background:var(--brand)}
 .btn.danger{background:#fff;color:var(--bad2);box-shadow:inset 0 0 0 1px #efc6c6}
 .btn.sm{padding:7px 12px;font-size:13px}
-.fab{position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:15;border-radius:10px;padding:12px 18px;box-shadow:0 8px 20px rgba(232,117,26,.32)}
+.fab{position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:15;border-radius:10px;padding:12px 18px;box-shadow:0 8px 20px rgba(226,35,26,.3)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:500;cursor:pointer;user-select:none}
 .chip:hover{border-color:var(--brand2)}
@@ -204,10 +205,12 @@ textarea.in{min-height:100px;resize:vertical}
 
 /* login */
 .login{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
-.login .hero{background:var(--brand);color:#fff;padding:calc(env(safe-area-inset-top) + 36px) 24px 64px;position:relative;overflow:hidden}
+.login .hero{background:var(--brand);color:#fff;padding:calc(env(safe-area-inset-top) + 36px) 24px 64px;position:relative;overflow:hidden;border-bottom:4px solid var(--accent)}
 .login .hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px);pointer-events:none}
 .login .logo{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-.login .logo img{width:46px;height:46px;border-radius:12px}
+.login .logo img.wordmark{width:min(300px,78vw);height:auto;border-radius:0}
+.login .app-name{position:relative;z-index:1;margin-top:14px;color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px}
+.login .app-name::before{content:"";width:18px;height:3px;background:var(--accent);border-radius:2px}
 .login .logo h1{margin:0;font-size:21px;letter-spacing:-.01em;line-height:1.15}
 .login .logo p{margin:2px 0 0;color:var(--brand-ink);font-size:13.5px}
 .login .pitch{display:none}
@@ -217,7 +220,8 @@ textarea.in{min-height:100px;resize:vertical}
 .login .box>.btn{margin-top:4px}
 @media (min-width:960px){
   .login{grid-template-rows:none;grid-template-columns:1.05fr 1fr}
-  .login .hero{padding:48px 56px;display:flex;flex-direction:column}
+  .login .hero{padding:48px 56px;display:flex;flex-direction:column;border-bottom:0;border-right:4px solid var(--accent)}
+  .login .logo img.wordmark{width:340px}
   .login .pitch{display:block;margin-top:auto;position:relative;z-index:1;max-width:460px}
   .login .pitch h2{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:0 0 14px}
   .login .pitch p{color:var(--brand-ink);margin:0 0 22px;font-size:15px}
@@ -290,7 +294,7 @@ details[open] summary::before{content:"▾ "}
   .ios .btn.danger{box-shadow:none;background:#fff;color:#ff3b30}
   .ios .in,.ios select.in,.ios textarea.in{border:0;background:#fff;border-radius:10px;box-shadow:inset 0 0 0 .5px rgba(60,60,67,.29)}
   .ios .card .in,.ios .card select.in,.ios .card textarea.in{background:#f2f2f7;box-shadow:none}
-  .ios .in:focus{box-shadow:0 0 0 2px rgba(232,117,26,.5)}
+  .ios .in:focus{box-shadow:0 0 0 2px rgba(226,35,26,.45)}
   .ios .tabs{background:rgba(118,118,128,.12);border-radius:9px;padding:2px}
   .ios .tabs button{border-radius:7px;font-size:13px;padding:6px}
   .ios .tabs button.on{box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
@@ -307,7 +311,12 @@ details[open] summary::before{content:"▾ "}
   .ios .toast{border-radius:14px;background:rgba(30,30,32,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   .ios .login .side .card{border-radius:14px}
 }
+.print-only{display:none}
 @media print{
+  .print-only{display:flex!important}
+  .print-head{align-items:center;justify-content:space-between;border-bottom:3px solid var(--accent);padding-bottom:10px;margin-bottom:14px}
+  .print-head img{height:58px}
+  .print-head div{text-align:right}.print-head b{display:block;font-size:16px;letter-spacing:.06em}.print-head span{color:#555;font-size:12px}
   .top,.nav,.fab,.noprint{display:none!important}
   body,#app{background:#fff}
   main{padding:0;margin:0!important;max-width:none}
@@ -323,7 +332,7 @@ details[open] summary::before{content:"▾ "}
 /* =========================================================
    Diário de Obra — protótipo (dados salvos no próprio aparelho)
    ========================================================= */
-const DB_KEY = 'diarioObra.v3', SESS_KEY = 'diarioObra.sess2';
+const DB_KEY = 'diarioObra.v4', SESS_KEY = 'diarioObra.sess2';
 const OCORRENCIAS = ['Chuva', 'Segurança não liberou', 'Falta de material do cliente', 'Falta de material próprio', 'Área não liberada pelo cliente', 'Equipamento quebrado', 'Falta de funcionário'];
 const CLIMAS = ['Ensolarado', 'Nublado', 'Chuvoso', 'Impraticável'];
 const ROLES = { admin: 'Gestor', enc: 'Encarregado', cli: 'Cliente', func: 'Funcionário' };
@@ -438,7 +447,7 @@ function exemplo() {
     const u = usuarios.find(u => u.perfil === 'enc' && Array.isArray(u.obras) && u.obras.includes(d.obraId)) || usuarios[1];
     d.autorId = u.id; d.autor = u.nome;
   });
-  return { empresa: 'Sua Empresa', demo: true, funcionarios, obras, diarios, usuarios };
+  return { empresa: 'MaxServ Manutenção e Montagem Industrial', demo: true, funcionarios, obras, diarios, usuarios };
 }
 
 function stats(o) {
@@ -525,7 +534,7 @@ function shell(titulo, sub, corpo, { voltar, aba, extra = '' } = {}) {
   const r = role(), u = eu(), A = (k, h, ic, n) => `<a href="${h}" class="${aba === k ? 'on' : ''}">${ic}<span>${n}</span></a>`;
   const narrow = ['ajustes', 'acessos', 'horas'].includes(aba) || (voltar && !/^#\/obra\/[^/]+$/.test(location.hash));
   const nav = `<nav class="nav">
-    <a class="brand" href="#/"><img src="icons/icon-192.png" alt=""><div><b>Diário de Obra</b><small>${esc(db.empresa)}</small></div></a>
+    <a class="brand" href="#/"><div><img class="wordmark" src="marca/maxserv-logo-negativo.svg" alt="MaxServ"><small>Diário de Obra</small></div></a>
     ${r === 'func' ? A('horas', '#/', I.clock, 'Minhas horas') : ''}
     ${['admin', 'enc'].includes(r) ? A('painel', '#/', I.home, 'Painel') : ''}
     ${r !== 'func' ? A('obras', '#/obras', I.obras, 'Obras') : ''}
@@ -547,7 +556,8 @@ function telaLogin() {
   const demo = db.demo ? ['admin', 'enc', 'func', 'cli'].map(p => `<b>${ROLES_PL[p]}:</b> ` + db.usuarios.filter(u => u.perfil === p && u.ativo).slice(0, 3).map(u => `${esc(u.login)} / ${esc(u.senha)}`).join(' · ')).join('<br>') : '';
   $('#app').innerHTML = `<div class="login">
     <div class="hero">
-      <div class="logo"><img src="icons/icon-192.png" alt=""><div><h1>Diário de Obra</h1><p>${esc(db.empresa)}</p></div></div>
+      <div class="logo"><img class="wordmark" src="marca/maxserv-logo-negativo.svg" alt="MaxServ — Manutenção e Montagem Industrial"></div>
+      <div class="app-name">Diário de Obra</div>
       <div class="pitch">
         <h2>Diário, horas e andamento de cada obra em um só lugar.</h2>
         <p>Para gestores, encarregados, funcionários e clientes.</p>
@@ -856,6 +866,7 @@ function telaDiario(id) {
   const o = db.obras.find(x => x.id === d.obraId) || {};
   const tot = horasDiario(d);
   shell('Diário de ' + fmtData(d.data), o.orcamento + ' · ' + o.nome, `
+    <div class="print-only print-head"><img src="marca/maxserv-logo.svg" alt="MaxServ"><div><b>DIÁRIO DE OBRA</b><span>${fmtData(d.data)} · CC ${esc(o.orcamento)}</span></div></div>
     <div class="card">
       <div class="row" style="margin-bottom:8px"><span class="cc">CC ${esc(o.orcamento)}</span><span class="grow"></span><span class="muted small" style="text-transform:capitalize">${esc(diaSemana(d.data))}</span></div>
       <dl class="kv">
