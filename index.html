@@ -314,6 +314,72 @@ a.hb-r:hover{background:var(--hover)}
 .obra-f{display:flex;gap:8px;border-top:1px solid var(--line);margin:16px -18px -18px;padding:12px 18px;font-size:12.5px;color:var(--muted);justify-content:space-between}
 .obra-f b{color:var(--ink);font-variant-numeric:tabular-nums;font-size:14px;display:block}
 .obra-f .neg{color:var(--bad2)}
+
+/* aba Obras: resumo no topo, filtro segmentado e cartões */
+.hero-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:20px;background:rgba(255,255,255,.1);border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.hero-stats>div{background:rgba(28,28,30,.55);padding:12px 14px;min-width:0;backdrop-filter:blur(6px)}
+.hero-stats b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero-stats b small{font-size:13px;font-weight:600;color:#a1a1aa;letter-spacing:0}
+.hero-stats b.neg{color:#ff8a80}
+.hero-stats span{font-size:12px;color:#a1a1aa;font-weight:600}
+@media (min-width:700px){.hero-stats{grid-template-columns:repeat(4,1fr)}.hero-stats>div{padding:14px 18px}}
+.oc-bar{gap:12px}
+.oc-bar .search{margin:0}
+.seg{display:inline-flex;scrollbar-width:none;background:var(--card2);border-radius:12px;padding:4px;gap:2px;box-shadow:inset 0 0 0 1px var(--line);max-width:100%;overflow-x:auto}
+.seg button{border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--muted);padding:8px 14px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 1px var(--line)}
+.seg button small{margin-left:6px;font-size:11.5px;font-weight:700;background:var(--track);padding:1px 7px;border-radius:99px;color:var(--ink2)}
+.seg button.on small{background:var(--accent);color:#fff}
+.oc-leg{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 2px 12px}
+.oc-grid{display:grid;gap:14px}
+@media (min-width:880px){.oc-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
+@media (min-width:1400px){.oc-grid{grid-template-columns:repeat(3,1fr)}}
+.ocard{position:relative;display:flex;flex-direction:column;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px 18px 0 22px;color:inherit;text-decoration:none;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+:root:not([data-tema="escuro"]) .ocard{border-color:transparent}
+.ocard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--stc,var(--done))}
+.ocard::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--stc,var(--done)) 13%,transparent),transparent 70%);pointer-events:none}
+.ocard.st-ok{--stc:var(--ok)}.ocard.st-warn{--stc:var(--warn)}.ocard.st-bad{--stc:var(--bad2)}.ocard.st-done{--stc:var(--done)}
+.ocard:hover{transform:translateY(-3px);box-shadow:var(--sh-lg);border-color:color-mix(in srgb,var(--stc) 40%,transparent)}
+.oc-top{display:flex;gap:14px;align-items:flex-start;position:relative;z-index:1}
+.ocard h3{margin:10px 0 4px;font-size:17.5px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
+.oc-cli{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;min-width:0}
+.oc-cli svg{width:15px;height:15px;flex:none}
+.oc-cli span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc-anel{position:relative;width:66px;height:66px;flex:none}
+.oc-anel svg{width:100%;height:100%}
+.oc-anel circle{fill:none;stroke-width:7}
+.oc-anel .anel-t{stroke:var(--track)}
+.oc-anel .anel-v{stroke-linecap:round;animation:anelK 1s cubic-bezier(.2,.8,.2,1) both .15s}
+.oc-anel>div{position:absolute;inset:0;display:grid;place-items:center}
+.oc-anel b{font-size:17px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.oc-anel b small{font-size:10px;font-weight:700;color:var(--muted)}
+.oc-anel>div svg{width:24px;height:24px;color:var(--s2)}
+.ocard .bul{position:relative;z-index:1}
+.oc-met{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--card2);border-radius:12px;padding:12px 14px}
+.oc-met>div{min-width:0}
+.oc-met span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.oc-met b{display:block;font-size:15px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc-met b.neg{color:var(--bad2)}
+.oc-met small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc-foot{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);margin:0 -18px 0 -22px;padding:12px 18px 12px 22px}
+.avs{display:flex}
+.avs .av{width:30px;height:30px;font-size:10.5px;letter-spacing:0;margin-left:-5px;box-shadow:0 0 0 2px var(--card)}
+.avs .av:first-child{margin-left:0}
+.avs .av{color:#fff;background:var(--avc,#52525b)}
+.avs .av[style*="--h:0"]{--avc:#257de0}.avs .av[style*="--h:1"]{--avc:#0f9f80}.avs .av[style*="--h:2"]{--avc:#e2231a}
+.avs .av[style*="--h:3"]{--avc:#d9631f}.avs .av[style*="--h:4"]{--avc:#7c5cd6}.avs .av[style*="--h:5"]{--avc:#3f3f46}
+.avs .av.mais{background:var(--card2);color:var(--ink2)}
+.oc-ver{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--ink2);transition:color .2s,gap .2s}
+.oc-ver svg{width:16px;height:16px}
+.ocard:hover .oc-ver{color:var(--accent);gap:6px}
+.ocard.st-done{opacity:.92}
+.oc-grid .empty svg{width:34px;height:34px;opacity:.4}
+@media (max-width:700px){.oc-bar .seg{display:flex;width:100%}.seg button{flex:1 1 auto;padding:8px 8px;font-size:13px}.oc-met{padding:11px 12px}.oc-met small{display:none}.oc-met span{font-size:10.5px}.seg button small{margin-left:4px}
+  .hero-stats{margin-top:14px}.hero-stats>div{padding:10px 12px}.hero-stats b{font-size:19px}.hero-stats span{font-size:11.5px}}
+@media (min-width:960px){.btn.fab.oc-fab{display:none}}
+.oc-met small{display:none}
+@media (max-width:959px){.oc-hero-act{display:none}}
 .list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin-bottom:12px}
 .list.flat{border:0!important;box-shadow:none;border-radius:0;margin:0;background:transparent}
 .li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;transition:background .15s}
@@ -450,8 +516,8 @@ textarea.in{min-height:100px;resize:vertical}
   .login .hero{padding:48px 56px;display:flex;flex-direction:column;border-bottom:0;border-right:4px solid var(--accent)}
   .login .logo img.wordmark{width:340px}
   .login .pitch{display:block;margin-top:auto;position:relative;z-index:1;max-width:460px}
-  .login .pitch h2{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:0 0 14px}
-  .login .pitch p{color:#b4b8bf;margin:0 0 22px;font-size:15px}
+  .login .pitch .pitch-tag{font-size:22px;font-weight:700;letter-spacing:-.015em;color:#e6e7ea;margin:0 0 10px;padding-left:16px;border-left:3px solid var(--accent);line-height:1.3}
+  .login .pitch .pitch-rod{display:block;color:#7c7f86;font-size:12px;padding-left:19px}
   .login .pitch ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;color:#e6edf5}
   .login .pitch li{display:flex;gap:10px;align-items:center}
   .login .pitch li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat;flex:none}
@@ -943,9 +1009,8 @@ function telaLogin() {
       <div class="logo"><img class="wordmark" src="marca/maxserv-logo-negativo.svg" alt="MaxServ — Manutenção e Montagem Industrial"></div>
       <div class="app-name">Diário de Obra</div>
       <div class="pitch">
-        <h2>Diário, horas e andamento de cada obra em um só lugar.</h2>
-        <p>Para gestores, encarregados, funcionários e clientes.</p>
-        <ul><li>Diário do dia com fotos e ocorrências</li><li>Horas orçadas × consumidas por centro de custo</li><li>Alerta de obra atrasada</li><li>Mesmos dados em todos os aparelhos</li></ul>
+        <p class="pitch-tag">Cada obra acompanhada de perto.</p>
+        <small class="pitch-rod">© ${new Date().getFullYear()} MaxServ</small>
       </div>
     </div>
     <div class="side"><div class="box">
@@ -1056,14 +1121,38 @@ function linhaSaude(o, s, i) {
     <div class="sd-num"><div><b class="${s.saldo < 0 ? 'neg' : ''}">${fmtN(s.saldo)} h</b><small>saldo de horas</small></div><div><b>${pessoasObra(s)}</b><small>pessoas</small></div></div>
   </a>`;
 }
+function anelMini(pct, done) {
+  const p = Math.max(0, Math.min(100, pct || 0));
+  return `<div class="oc-anel" title="Avanço físico: ${p}%"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="anel-t"/>${p > 0 ? `<circle cx="32" cy="32" r="27" class="anel-v" pathLength="100" transform="rotate(-90 32 32)" style="stroke:var(--s2);stroke-dasharray:${p} 100"/>` : ''}</svg>
+    <div>${done ? I.check : `<b>${p}<small>%</small></b>`}</div></div>`;
+}
+function haDias(d) {
+  if (!d) return 'sem diário';
+  const n = Math.round((new Date(hoje() + 'T12:00') - new Date(d + 'T12:00')) / 864e5);
+  return n <= 0 ? 'hoje' : n === 1 ? 'ontem' : `há ${n} dias`;
+}
 function cardObra(o, s, i = 0) {
-  const dias = o.status === 'concluida' ? ['—', 'concluída'] : s.diasRest >= 0 ? [s.diasRest, s.diasRest === 1 ? 'dia restante' : 'dias restantes'] : [-s.diasRest, 'dias de atraso'];
-  return `<a class="card obra reveal" style="--i:${i}" href="#/obra/${o.id}">
-    <div class="row"><span class="cc">${esc(o.orcamento)}</span><span class="grow"></span>${badge(s)}</div>
-    <h3>${esc(o.nome)}</h3>
-    <div class="muted small">${esc(o.cliente)}${o.local ? ' · ' + esc(o.local) : ''}</div>
+  const fim = o.status === 'concluida';
+  const prazo = fim ? ['Concluída', 'em ' + fmtData(o.prazo), ''] : s.diasRest >= 0 ? [plural(s.diasRest, 'dia', 'dias'), 'até ' + fmtData(o.prazo), ''] : [plural(-s.diasRest, 'dia', 'dias') + ' de atraso', 'prazo ' + fmtData(o.prazo), 'neg'];
+  const ultD = s.ds.map(d => d.data).sort().pop();
+  const ids = [...new Set([...s.ds].sort((a, b) => b.data.localeCompare(a.data)).flatMap(d => d.equipe.map(e => e.funcId)))];
+  const avs = ids.slice(0, 4).map(id => `<span class="av" style="--h:${[...id].reduce((t, c) => t + c.charCodeAt(0), 0) % 6}" title="${esc(func(id).nome)}">${iniciais(func(id).nome)}</span>`).join('') + (ids.length > 4 ? `<span class="av mais">+${ids.length - 4}</span>` : '');
+  return `<a class="ocard st-${s.st} reveal" style="--i:${i}" href="#/obra/${o.id}">
+    <div class="oc-top">
+      <div class="grow">
+        <div class="row" style="gap:8px;flex-wrap:wrap"><span class="cc">${esc(o.orcamento)}</span>${badge(s)}</div>
+        <h3>${esc(o.nome)}</h3>
+        <div class="oc-cli">${I.client}<span>${esc(o.cliente)}${o.local ? ' · ' + esc(o.local) : ''}</span></div>
+      </div>
+      ${anelMini(s.avanco, fim)}
+    </div>
     ${bullet(o, s)}
-    <div class="obra-f"><span><b class="${s.saldo < 0 ? 'neg' : ''}">${fmtN(s.saldo)} h</b>saldo de horas</span><span><b class="${s.diasRest < 0 && o.status !== 'concluida' ? 'neg' : ''}">${dias[0]}</b>${dias[1]}</span><span><b>${pessoasObra(s)}</b>pessoas</span></div>
+    <div class="oc-met">
+      <div><span>Saldo</span><b class="${s.saldo < 0 ? 'neg' : ''}">${fmtN(s.saldo)} h</b><small>de ${fmtN(o.horasOrcadas)} h orçadas</small></div>
+      <div><span>Prazo</span><b class="${prazo[2]}">${prazo[0]}</b><small>${prazo[1]}</small></div>
+      <div><span>Último diário</span><b>${haDias(ultD)}</b><small>${plural(s.ds.length, 'diário', 'diários')}</small></div>
+    </div>
+    <div class="oc-foot"><div class="avs">${avs || '<span class="muted small">Sem equipe lançada</span>'}</div>${ids.length ? `<span class="muted small">${plural(ids.length, 'pessoa', 'pessoas')}</span>` : ''}<span class="grow"></span><span class="oc-ver">Abrir obra ${I.chev}</span></div>
   </a>`;
 }
 function liDiario(d, i, arr, naObra) {
@@ -1085,15 +1174,29 @@ function telaObras() {
   const lista = base.filter(o => (filtroObras === 'todas' || o.status === filtroObras) && (!q || (o.orcamento + o.nome + o.cliente).toLowerCase().includes(q)))
     .sort((a, b) => b.orcamento.localeCompare(a.orcamento));
   const cont = k => k === 'todas' ? base.length : base.filter(o => o.status === k).length;
-  shell('Obras', role() === 'cli' ? eu().nome + ' · suas obras' : 'Cada obra = um centro de custo (nº do orçamento)', `
-    <div class="toolbar">
-      <div class="search">${I.search}<input class="in" placeholder="Buscar por nº, nome ou cliente" value="${esc(buscaObras)}" oninput="buscaObras=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{telaObras();const i=$('.search input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)"></div>
-      <div class="chips">${[['andamento', 'Em andamento'], ['concluida', 'Concluídas'], ['todas', 'Todas']].map(([k, n]) => `<span class="chip ${filtroObras === k ? 'on' : ''}" onclick="filtroObras='${k}';telaObras()">${n}<small>${cont(k)}</small></span>`).join('')}</div>
+  const ativas = base.filter(o => o.status !== 'concluida').map(o => ({ o, s: stats(o) }));
+  const atras = ativas.filter(x => x.s.st === 'bad').length;
+  const avMedio = ativas.length ? Math.round(ativas.reduce((t, x) => t + x.s.avanco, 0) / ativas.length) : 0;
+  const hOrc = ativas.reduce((t, x) => t + (+x.o.horasOrcadas || 0), 0), hCons = ativas.reduce((t, x) => t + x.s.cons, 0);
+  const hero = `<div class="hero"><div class="hero-in">
+      <div class="hero-txt">${role() === 'cli' ? `<span class="eyebrow">${esc(eu().nome)}</span>` : ''}<h2>Obras</h2></div>
+      ${role() === 'admin' ? `<div class="hero-act oc-hero-act"><button class="btn" onclick="go('#/nova-obra')">${I.plus} Nova obra</button></div>` : ''}
     </div>
-    <div style="margin:0 2px 12px">${LEG_OBRA}</div>
-    <div class="grid2">${lista.map((o, i) => cardObra(o, stats(o), i)).join('') || '<div class="card empty">Nenhuma obra encontrada.</div>'}</div>
-    ${role() === 'admin' ? `<button class="btn fab" onclick="go('#/nova-obra')">${I.plus} Nova obra</button>` : ''}
-  `, { aba: 'obras' });
+    <div class="hero-stats">
+      <div><b data-n="${ativas.length}">${ativas.length}</b><span>em andamento</span></div>
+      <div><b class="${atras ? 'neg' : ''}">${atras}</b><span>${atras === 1 ? 'atrasada' : 'atrasadas'}</span></div>
+      <div><b data-n="${avMedio}" data-f="%">${avMedio}%</b><span>avanço médio</span></div>
+      <div><b>${fmtN(hCons)}<small> / ${fmtN(hOrc)} h</small></b><span>horas consumidas</span></div>
+    </div></div>`;
+  shell('Obras', role() === 'cli' ? eu().nome + ' · suas obras' : 'Carteira de obras', `
+    <div class="toolbar oc-bar">
+      <div class="seg">${[['andamento', 'Em andamento'], ['concluida', 'Concluídas'], ['todas', 'Todas']].map(([k, n]) => `<button class="${filtroObras === k ? 'on' : ''}" onclick="filtroObras='${k}';telaObras()">${n}<small>${cont(k)}</small></button>`).join('')}</div>
+      <div class="search">${I.search}<input class="in" placeholder="Buscar por nº, nome ou cliente" value="${esc(buscaObras)}" oninput="buscaObras=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{telaObras();const i=$('.search input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)"></div>
+    </div>
+    <div class="oc-leg">${LEG_OBRA}</div>
+    <div class="oc-grid">${lista.map((o, i) => cardObra(o, stats(o), i)).join('') || `<div class="card empty" style="grid-column:1/-1">${I.obras}<br>Nenhuma obra encontrada${q ? ' para “' + esc(buscaObras) + '”' : ''}.</div>`}</div>
+    ${role() === 'admin' ? `<button class="btn fab oc-fab" onclick="go('#/nova-obra')">${I.plus} Nova obra</button>` : ''}
+  `, { aba: 'obras', hero });
 }
 
 let abaObra = 'diarios';
