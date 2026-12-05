@@ -26,7 +26,7 @@ const hashStr = s => { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i <
 function registrosLocais() {
   const m = {};
   COLECOES.forEach(c => (db[c] || []).forEach(r => { m[c + '|' + r.id] = r; }));
-  m['config|config'] = { id: 'config', empresa: db.empresa, demo: !!db.demo };
+  m['config|config'] = { id: 'config', empresa: db.empresa, demo: !!db.demo, jornada: +db.jornada || 9 };
   return m;
 }
 // compara o banco local com o que já foi enviado e coloca na fila o que mudou
@@ -62,8 +62,8 @@ async function enviar() {
 function aplicar(r) {
   if (r.colecao === 'config') {
     if (r.excluido || !r.dados) return false;
-    const mud = db.empresa !== r.dados.empresa || !!db.demo !== !!r.dados.demo;
-    db.empresa = r.dados.empresa; db.demo = !!r.dados.demo; return mud;
+    const mud = db.empresa !== r.dados.empresa || !!db.demo !== !!r.dados.demo || (+db.jornada || 9) !== (+r.dados.jornada || 9);
+    db.empresa = r.dados.empresa; db.demo = !!r.dados.demo; db.jornada = +r.dados.jornada || 9; return mud;
   }
   const arr = db[r.colecao]; if (!Array.isArray(arr)) return false;
   const i = arr.findIndex(x => x.id === r.id);
