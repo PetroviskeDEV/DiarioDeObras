@@ -1687,7 +1687,10 @@ function excluirUsuario(id) {
 
 /* ---------- ajustes ---------- */
 function telaAjustes() {
-  const admin = role() === 'admin';
+  // Tela simples para o dia a dia. As opções técnicas (empresa, jornada, servidor, backup)
+  // ficam escondidas e só aparecem abrindo o app com ?avancado no endereço.
+  const avancado = new URLSearchParams(location.search).has('avancado');
+  const admin = role() === 'admin' && avancado;
   let uso = 0; try { uso = (localStorage.getItem(DB_KEY) || '').length / 1024 / 1024; } catch (e) {}
   const u = eu();
   shell('Ajustes', u.nome + ' · ' + ROLES[u.perfil], `
@@ -1703,10 +1706,9 @@ function telaAjustes() {
       <label class="row small" style="margin-bottom:12px;cursor:pointer"><input type="checkbox" name="demo" ${db.demo ? 'checked' : ''} style="width:20px;height:20px;accent-color:var(--accent)"> Mostrar acessos de demonstração na tela de entrada</label>
       <button class="btn block">Salvar</button>
     </form>` : ''}
-    ${typeof blocoSyncAjustes === 'function' ? blocoSyncAjustes() : ''}
-    <div class="sec">Dados</div>
+    ${avancado && typeof blocoSyncAjustes === 'function' ? blocoSyncAjustes() : ''}
+    <div class="sec">${avancado ? 'Dados' : 'Aplicativo'}</div>
     <div class="list">
-      <a class="li" href="javascript:verAbertura()"><div class="grow"><div class="t">Ver a abertura</div><div class="muted small">Mostra a animação de entrada de novo</div></div>${I.chev}</a>
       <a class="li install" href="javascript:instalar()"><div class="grow"><div class="t">${TXT_INSTALAR}</div><div class="muted small">Cria o ícone na tela inicial</div></div>${I.chev}</a>
       ${admin ? `<a class="li" href="javascript:exportar()"><div class="grow"><div class="t">Exportar backup (JSON)</div><div class="muted small">${uso.toFixed(1)} MB usados neste aparelho</div></div>${I.chev}</a>
       <a class="li" href="javascript:exportarCSV()"><div class="grow"><div class="t">Exportar horas (planilha CSV)</div><div class="muted small">Uma linha por pessoa por dia, com centro de custo</div></div>${I.chev}</a>
@@ -1715,7 +1717,7 @@ function telaAjustes() {
       <a class="li" href="javascript:restaurar()"><div class="grow"><div class="t" style="color:var(--bad)">Restaurar dados de demonstração</div><div class="muted small">Apaga tudo e volta ao exemplo</div></div>${I.chev}</a>` : ''}
       <a class="li" href="javascript:sair()"><div class="grow t">Sair</div>${I.out}</a>
     </div>
-    <p class="muted small" style="text-align:center">Diário de Obra · protótipo</p>
+    <p class="muted small" style="text-align:center">Diário de Obra · MaxServ</p>
   `, { aba: 'ajustes' });
   if (deferredPrompt) document.body.classList.add('can-install');
 }
