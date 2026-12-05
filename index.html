@@ -356,7 +356,7 @@ a.hb-r:hover{background:var(--hover)}
 .oc-anel b small{font-size:10px;font-weight:700;color:var(--muted)}
 .oc-anel>div svg{width:24px;height:24px;color:var(--s2)}
 .ocard .bul{position:relative;z-index:1}
-.oc-met{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--card2);border-radius:12px;padding:12px 14px}
+.oc-met{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 0 4px}
 .oc-met>div{min-width:0}
 .oc-met span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .oc-met b{display:block;font-size:15px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -370,12 +370,12 @@ a.hb-r:hover{background:var(--hover)}
 .avs .av[style*="--h:0"]{--avc:#257de0}.avs .av[style*="--h:1"]{--avc:#0f9f80}.avs .av[style*="--h:2"]{--avc:#e2231a}
 .avs .av[style*="--h:3"]{--avc:#d9631f}.avs .av[style*="--h:4"]{--avc:#7c5cd6}.avs .av[style*="--h:5"]{--avc:#3f3f46}
 .avs .av.mais{background:var(--card2);color:var(--ink2)}
-.oc-ver{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--ink2);transition:color .2s,gap .2s}
+.oc-ver{white-space:nowrap;display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--ink2);transition:color .2s,gap .2s}
 .oc-ver svg{width:16px;height:16px}
 .ocard:hover .oc-ver{color:var(--accent);gap:6px}
 .ocard.st-done{opacity:.92}
 .oc-grid .empty svg{width:34px;height:34px;opacity:.4}
-@media (max-width:700px){.oc-bar .seg{display:flex;width:100%}.seg button{flex:1 1 auto;padding:8px 8px;font-size:13px}.oc-met{padding:11px 12px}.oc-met small{display:none}.oc-met span{font-size:10.5px}.seg button small{margin-left:4px}
+@media (max-width:700px){.oc-bar .seg{display:flex;width:100%}.seg button{flex:1 1 auto;padding:8px 8px;font-size:13px}.oc-met small{display:none}.oc-met span{font-size:10.5px}.seg button small{margin-left:4px}
   .hero-stats{margin-top:14px}.hero-stats>div{padding:10px 12px}.hero-stats b{font-size:19px}.hero-stats span{font-size:11.5px}}
 @media (min-width:960px){.btn.fab.oc-fab{display:none}}
 .oc-met small{display:none}
@@ -1146,13 +1146,12 @@ function cardObra(o, s, i = 0) {
       </div>
       ${anelMini(s.avanco, fim)}
     </div>
-    ${bullet(o, s)}
     <div class="oc-met">
       <div><span>Saldo</span><b class="${s.saldo < 0 ? 'neg' : ''}">${fmtN(s.saldo)} h</b><small>de ${fmtN(o.horasOrcadas)} h orçadas</small></div>
       <div><span>Prazo</span><b class="${prazo[2]}">${prazo[0]}</b><small>${prazo[1]}</small></div>
       <div><span>Último diário</span><b>${haDias(ultD)}</b><small>${plural(s.ds.length, 'diário', 'diários')}</small></div>
     </div>
-    <div class="oc-foot"><div class="avs">${avs || '<span class="muted small">Sem equipe lançada</span>'}</div>${ids.length ? `<span class="muted small">${plural(ids.length, 'pessoa', 'pessoas')}</span>` : ''}<span class="grow"></span><span class="oc-ver">Abrir obra ${I.chev}</span></div>
+    <div class="oc-foot"><div class="avs" title="${plural(ids.length, 'pessoa', 'pessoas')} na equipe">${avs || '<span class="muted small">Sem equipe lançada</span>'}</div><span class="grow"></span><span class="oc-ver">Abrir obra ${I.chev}</span></div>
   </a>`;
 }
 function liDiario(d, i, arr, naObra) {
@@ -1176,24 +1175,17 @@ function telaObras() {
   const cont = k => k === 'todas' ? base.length : base.filter(o => o.status === k).length;
   const ativas = base.filter(o => o.status !== 'concluida').map(o => ({ o, s: stats(o) }));
   const atras = ativas.filter(x => x.s.st === 'bad').length;
-  const avMedio = ativas.length ? Math.round(ativas.reduce((t, x) => t + x.s.avanco, 0) / ativas.length) : 0;
-  const hOrc = ativas.reduce((t, x) => t + (+x.o.horasOrcadas || 0), 0), hCons = ativas.reduce((t, x) => t + x.s.cons, 0);
   const hero = `<div class="hero"><div class="hero-in">
-      <div class="hero-txt">${role() === 'cli' ? `<span class="eyebrow">${esc(eu().nome)}</span>` : ''}<h2>Obras</h2></div>
+      <div class="hero-txt">${role() === 'cli' ? `<span class="eyebrow">${esc(eu().nome)}</span>` : ''}<h2>Obras</h2>
+        <p>${plural(ativas.length, 'em andamento', 'em andamento')}${atras ? ` · <b class="neg">${plural(atras, 'atrasada', 'atrasadas')}</b>` : ''}</p></div>
       ${role() === 'admin' ? `<div class="hero-act oc-hero-act"><button class="btn" onclick="go('#/nova-obra')">${I.plus} Nova obra</button></div>` : ''}
     </div>
-    <div class="hero-stats">
-      <div><b data-n="${ativas.length}">${ativas.length}</b><span>em andamento</span></div>
-      <div><b class="${atras ? 'neg' : ''}">${atras}</b><span>${atras === 1 ? 'atrasada' : 'atrasadas'}</span></div>
-      <div><b data-n="${avMedio}" data-f="%">${avMedio}%</b><span>avanço médio</span></div>
-      <div><b>${fmtN(hCons)}<small> / ${fmtN(hOrc)} h</small></b><span>horas consumidas</span></div>
-    </div></div>`;
+    </div>`;
   shell('Obras', role() === 'cli' ? eu().nome + ' · suas obras' : 'Carteira de obras', `
     <div class="toolbar oc-bar">
       <div class="seg">${[['andamento', 'Em andamento'], ['concluida', 'Concluídas'], ['todas', 'Todas']].map(([k, n]) => `<button class="${filtroObras === k ? 'on' : ''}" onclick="filtroObras='${k}';telaObras()">${n}<small>${cont(k)}</small></button>`).join('')}</div>
       <div class="search">${I.search}<input class="in" placeholder="Buscar por nº, nome ou cliente" value="${esc(buscaObras)}" oninput="buscaObras=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{telaObras();const i=$('.search input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)"></div>
     </div>
-    <div class="oc-leg">${LEG_OBRA}</div>
     <div class="oc-grid">${lista.map((o, i) => cardObra(o, stats(o), i)).join('') || `<div class="card empty" style="grid-column:1/-1">${I.obras}<br>Nenhuma obra encontrada${q ? ' para “' + esc(buscaObras) + '”' : ''}.</div>`}</div>
     ${role() === 'admin' ? `<button class="btn fab oc-fab" onclick="go('#/nova-obra')">${I.plus} Nova obra</button>` : ''}
   `, { aba: 'obras', hero });
