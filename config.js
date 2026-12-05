@@ -4,5 +4,5 @@
 // Em branco, o app funciona só no aparelho (ou o gestor conecta em Ajustes).
 window.SERVIDOR = {
   url: 'https://uzeufkddwriwpcqcemqr.supabase.co',
-  key: ''
+  key: 'sb_publishable_TvPFM5fN1BOS7KQU-HLyWg_UOc994Ap'
 };

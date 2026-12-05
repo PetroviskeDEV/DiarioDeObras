@@ -30,3 +30,7 @@ alter table public.registros enable row level security;
 drop policy if exists prototipo_acesso_publico on public.registros;
 create policy prototipo_acesso_publico on public.registros
   for all to anon using (true) with check (true);
+
+-- Projetos novos do Supabase não dão acesso automático às tabelas: liberar para a chave pública.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.registros to anon, authenticated;
