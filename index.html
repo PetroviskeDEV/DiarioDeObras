@@ -1599,6 +1599,7 @@ function telaEquipe() {
     </div>
     <div class="toolbar">
       <div class="search">${I.search}<input class="in" placeholder="Buscar nome ou cargo" value="${esc(buscaEq)}" oninput="buscaEq=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{telaEquipe();const i=$('.search input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)"></div>
+      <button class="btn glass" onclick="gerirCargos()">${I.cfg} Funções</button>
       <button class="btn" onclick="novoFunc()">${I.plus} Novo funcionário</button>
     </div>
     <div class="chips" style="margin-bottom:16px"><span class="chip ${!cargoEq ? 'on' : ''}" onclick="cargoEq='';telaEquipe()">Todos<small>${ativos.length}</small></span>${cargos.map(c => `<span class="chip ${cargoEq === c ? 'on' : ''}" data-c="${esc(c)}" onclick="cargoEq=this.dataset.c;telaEquipe()">${esc(c)}<small>${ativos.filter(f => f.cargo === c).length}</small></span>`).join('')}</div>
@@ -1615,8 +1616,7 @@ function novoFunc() {
   const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.onclick = e => { if (e.target === bg) bg.remove(); };
   bg.innerHTML = `<form class="sheet" onsubmit="addFunc(event)"><div class="grab"></div><h3>Novo funcionário</h3><p class="muted small" style="margin:0 0 16px">Depois você pode criar o acesso dele ao app para acompanhar as horas.</p>
     <label class="f"><span>Nome completo</span><input class="in" name="nome" required autofocus></label>
-    <label class="f"><span>Cargo</span><input class="in" name="cargo" required list="cargos"></label>
-    <datalist id="cargos">${[...new Set(db.funcionarios.map(f => f.cargo))].map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+    <label class="f"><span>Função</span>${selCargo('')}</label>
     <button class="btn block">${I.plus} Cadastrar</button></form>`;
   document.body.appendChild(bg); setTimeout(() => bg.querySelector('input').focus(), 50);
 }
@@ -1625,13 +1625,61 @@ function addFunc(e) {
   const novo = { id: uid(), nome: f.nome.trim(), cargo: f.cargo.trim(), ativo: true };
   db.funcionarios.push(novo); salvar(); document.querySelector('.sheet-bg')?.remove(); toast('Funcionário cadastrado'); go('#/funcionario/' + novo.id);
 }
+/* funções de trabalho (cargos): lista própria, sincronizada junto com os ajustes */
+const listaCargos = () => {
+  if (!Array.isArray(db.cargos)) db.cargos = [...new Set(db.funcionarios.filter(f => f.ativo).map(f => f.cargo).filter(Boolean))];
+  return [...db.cargos].sort((a, b) => a.localeCompare(b));
+};
+const selCargo = atual => {
+  const cs = listaCargos(); if (atual && !cs.includes(atual)) cs.unshift(atual);
+  return `<select class="in" name="cargo" required><option value="">Selecione…</option>${cs.map(c => `<option ${c === atual ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+    <span class="muted small">Falta alguma? Cadastre em <b>Equipe → Funções</b>.</span>`;
+};
+function gerirCargos() {
+  document.querySelector('.sheet-bg')?.remove();
+  const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.onclick = e => { if (e.target === bg) bg.remove(); };
+  const uso = c => db.funcionarios.filter(f => f.ativo && f.cargo === c).length;
+  bg.innerHTML = `<form class="sheet" onsubmit="addCargo(event)"><div class="grab"></div><h3>Funções de trabalho</h3>
+    <p class="muted small" style="margin:0 0 16px">As funções que aparecem ao cadastrar ou editar um funcionário.</p>
+    <div class="list" style="margin-bottom:16px">${listaCargos().map(c => `<div class="li"><div class="grow"><div class="t">${esc(c)}</div><div class="muted small">${plural(uso(c), 'funcionário', 'funcionários')}</div></div>
+      <button type="button" class="btn danger" data-c="${esc(c)}" onclick="delCargo(this.dataset.c)">Excluir</button></div>`).join('') || '<div class="muted small">Nenhuma função cadastrada.</div>'}</div>
+    <label class="f"><span>Nova função</span><input class="in" name="cargo" required placeholder="Ex.: Soldador"></label>
+    <button class="btn block">${I.plus} Adicionar função</button></form>`;
+  document.body.appendChild(bg);
+}
+function addCargo(e) {
+  e.preventDefault(); const c = new FormData(e.target).get('cargo').trim().replace(/\s+/g, ' '); if (!c) return;
+  const cs = listaCargos(); if (cs.some(x => x.toLowerCase() === c.toLowerCase())) return toast('Essa função já existe');
+  db.cargos = [...cs, c]; salvar(); toast('Função adicionada'); gerirCargos(); if (location.hash === '#/equipe') telaEquipe();
+}
+function delCargo(c) {
+  const n = db.funcionarios.filter(f => f.ativo && f.cargo === c).length;
+  if (n) return alert(`Não dá para excluir "${c}": ${n === 1 ? '1 funcionário ativo usa' : n + ' funcionários ativos usam'} essa função. Troque a função deles antes.`);
+  if (!confirm(`Excluir a função "${c}"?`)) return;
+  db.cargos = listaCargos().filter(x => x !== c); salvar(); toast('Função excluída'); gerirCargos(); if (location.hash === '#/equipe') { cargoEq = ''; telaEquipe(); }
+}
 function editFunc(id) {
+  const f = db.funcionarios.find(x => x.id === id); if (!f) return;
+  document.querySelector('.sheet-bg')?.remove();
+  const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.onclick = e => { if (e.target === bg) bg.remove(); };
+  bg.innerHTML = `<form class="sheet" onsubmit="salvarFunc(event,'${f.id}')"><div class="grab"></div><h3>Editar funcionário</h3>
+    <label class="f"><span>Nome completo</span><input class="in" name="nome" required value="${esc(f.nome)}"></label>
+    <label class="f"><span>Função</span>${selCargo(f.cargo)}</label>
+    <button class="btn block">${I.check} Salvar</button>
+    <button type="button" class="btn danger block" style="margin-top:10px" onclick="removerFunc('${f.id}')">Remover do cadastro</button></form>`;
+  document.body.appendChild(bg);
+}
+function salvarFunc(e, id) {
+  e.preventDefault(); const f = db.funcionarios.find(x => x.id === id), fd = new FormData(e.target);
+  f.nome = fd.get('nome').trim() || f.nome; f.cargo = fd.get('cargo') || f.cargo;
+  db.usuarios.filter(u => u.funcId === f.id).forEach(u => { u.nome = f.nome; });
+  salvar(); document.querySelector('.sheet-bg')?.remove(); toast('Funcionário atualizado'); render();
+}
+function removerFunc(id) {
   const f = db.funcionarios.find(x => x.id === id);
-  const nome = prompt('Nome do funcionário (apague tudo para desativar):', f.nome); if (nome === null) return;
-  if (!nome.trim()) { if (confirm('Desativar ' + f.nome + '? O histórico de horas é mantido.')) { f.ativo = false; db.usuarios.filter(u => u.funcId === f.id).forEach(u => { u.ativo = false; }); salvar(); go('#/equipe'); } return; }
-  const cargo = prompt('Cargo:', f.cargo); if (cargo === null) return;
-  f.nome = nome.trim(); f.cargo = cargo.trim() || f.cargo;
-  db.usuarios.filter(u => u.funcId === f.id).forEach(u => { u.nome = f.nome; }); salvar(); render();
+  if (!confirm(`Remover ${f.nome} do cadastro?\n\nEle some da equipe e perde o acesso ao app. As horas já apontadas nos diários continuam nos relatórios.`)) return;
+  f.ativo = false; db.usuarios.filter(u => u.funcId === f.id).forEach(u => { u.ativo = false; });
+  salvar(); document.querySelector('.sheet-bg')?.remove(); toast('Funcionário removido'); go('#/equipe');
 }
 
 /* ---------- acessos (usuário e senha por pessoa) ---------- */
