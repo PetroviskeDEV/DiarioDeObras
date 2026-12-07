@@ -408,6 +408,11 @@ a.li:hover,label.li:hover{background:var(--hover)}
 .av-head b{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
 .et-sl{padding:10px 0 4px;border-top:1px solid var(--line)}
 .et-sl .row{font-size:13.5px}
+.et-ck{display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;font-size:13.5px}
+.et-ck input,.et-feita input{width:22px;height:22px;accent-color:var(--accent);flex:none;margin:0}
+.et-ck small{display:block;font-weight:500;margin-top:2px}
+.et-ck .et-v{font-size:12.5px;color:var(--muted)}.et-ck input:checked~.et-v{color:var(--ok, #16a34a)}
+.et-feita{display:flex;justify-content:center}
 .et-sl small{font-weight:500}
 .av-ck{margin:12px 0 6px;cursor:pointer;align-items:flex-start;line-height:1.4}
 .av-ck input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
@@ -707,7 +712,7 @@ function exemplo() {
     ['Ricardo Martins', 'Encarregado'], ['André Ribeiro', 'Montador'], ['Thiago Carvalho', 'Pintor'], ['Bruno Araújo', 'Soldador'], ['Eduardo Rocha', 'Ajudante'], ['Felipe Dias', 'Eletricista'],
     ['Gustavo Barbosa', 'Técnico de Segurança'], ['Henrique Moreira', 'Ajudante'], ['Vinícius Nunes', 'Caldeireiro']];
   const funcionarios = nomes.map(([nome, cargo]) => ({ id: uid(), nome, cargo, ativo: true }));
-  const O = (orcamento, nome, cliente, local, ini, fim, horas, senha, status, time, f, ativs, ets) => ({ o: { id: uid(), orcamento, nome, cliente, local, inicio: addDias(T, ini), prazo: addDias(T, fim), horasOrcadas: horas, status, etapas: ets.map(([nome, peso]) => ({ id: uid(), nome, peso })) }, time, f, ativs });
+  const O = (orcamento, nome, cliente, local, ini, fim, horas, senha, status, time, f, ativs, ets) => ({ o: { id: uid(), orcamento, nome, cliente, local, inicio: addDias(T, ini), prazo: addDias(T, fim), horasOrcadas: horas, status, etapas: ets.map(([nome, peso]) => ({ id: uid(), nome, horas: Math.round(peso * horas / 100) })) }, time, f, ativs });
   const defs = [
     O('2026-118', 'Ampliação do galpão de expedição', 'Indústria Alfa', 'Unidade Contagem', -40, 20, 2600, 'alfa118', 'andamento', [0, 1, 2, 3, 4, 5], 1.02,
       ['Montagem das colunas do eixo B', 'Soldagem das vigas de cobertura', 'Içamento de treliças com guindaste', 'Fixação de terças e contraventamentos', 'Montagem de telhas no trecho norte', 'Ajuste de chumbadores e grauteamento'],
@@ -800,9 +805,13 @@ function etapasAtuais(o, regs) {
   (regs || registrosAvanco(o)).forEach(x => { if (x.etapas) for (const k in x.etapas) if (k in r) r[k] = +x.etapas[k] || 0; });
   return r;
 }
+// Etapa vale 1 (conta tarefas). Se TODAS as etapas tiverem horas estimadas, o peso passa a ser as horas.
+function porHoras(etapas) { return etapas.length > 0 && etapas.every(e => +e.horas > 0); }
+function pesoEt(etapas, e) { return porHoras(etapas) ? +e.horas : 1; }
+function feita(v) { return +v >= 100; }
 function calcAvanco(etapas, pcts) {
-  const tot = etapas.reduce((t, e) => t + (+e.peso || 0), 0); if (!tot) return 0;
-  return Math.round(etapas.reduce((t, e) => t + (+e.peso || 0) * (+pcts[e.id] || 0), 0) / tot);
+  const tot = etapas.reduce((t, e) => t + pesoEt(etapas, e), 0); if (!tot) return 0;
+  return Math.round(100 * etapas.reduce((t, e) => t + (feita(pcts[e.id]) ? pesoEt(etapas, e) : 0), 0) / tot);
 }
 function avancoAtual(o, regs) {
   const ult = regs[regs.length - 1];
@@ -812,7 +821,8 @@ function avancoAtual(o, regs) {
   return { avanco: calcAvanco(o.etapas, etapasAtuais(o, regs)), ult, modo: 'etapas' };
 }
 const podeAvanco = o => ['admin', 'enc'].includes(role()) && podeVer(o) && o.status !== 'concluida';
-const pesoPct = (o, e) => { const t = (o.etapas || []).reduce((s, x) => s + (+x.peso || 0), 0); return t ? Math.round(100 * (+e.peso || 0) / t) : 0; };
+const pesoPct = (o, e) => { const et = o.etapas || [], t = et.reduce((s, x) => s + pesoEt(et, x), 0); return t ? Math.round(100 * pesoEt(et, e) / t) : 0; };
+const descPeso = (o, e) => porHoras(o.etapas || []) ? `${fmtN(+e.horas)} h estimadas · vale ${pesoPct(o, e)}%` : `vale ${pesoPct(o, e)}% (1 de ${(o.etapas || []).length} etapas)`;
 
 // Bloco de lançamento (usado no diário e em "Atualizar avanço")
 function blocoAvanco(o, ini, cb) {
@@ -824,8 +834,8 @@ function blocoAvanco(o, ini, cb) {
   const pc = ini.etapas || {};
   return `<div class="av-bloco" data-modo="etapas" ${cb ? `data-cb="${cb}"` : ''}>
     <div class="av-head"><span>Avanço da obra <small class="av-modo">${ini.manual ? `ajuste manual · pelas etapas daria ${calcAvanco(et, pc)}%` : 'calculado pelas etapas'}</small></span><b class="av-tot">${ini.avanco}%</b></div>
-    ${et.map(e => { const v = +pc[e.id] || 0; return `<div class="et-sl"><div class="row"><span class="grow"><b>${esc(e.nome)}</b> <small class="muted">peso ${pesoPct(o, e)}%</small></span><b class="et-v">${v}%</b></div>
-      <input type="range" class="rng" min="0" max="100" step="5" value="${v}" data-et="${e.id}" data-peso="${+e.peso || 0}" oninput="avRecalc(this)"></div>`; }).join('')}
+    ${et.map(e => `<label class="et-sl et-ck"><input type="checkbox" data-et="${e.id}" data-horas="${+e.horas || 0}" ${feita(pc[e.id]) ? 'checked' : ''} onchange="avRecalc(this)">
+      <span class="grow"><b>${esc(e.nome)}</b><small class="muted">${descPeso(o, e)}</small></span><b class="et-v">${feita(pc[e.id]) ? 'Concluída' : 'Pendente'}</b></label>`).join('')}
     <label class="row small av-ck"><input type="checkbox" class="av-ck-in" ${ini.manual ? 'checked' : ''} onchange="avRecalc(this)"><span>Ajustar o total manualmente <span class="muted">(alteração de escopo, medição do cliente…)</span></span></label>
     <div class="av-manual" ${ini.manual ? '' : 'hidden'}>
       <input type="range" class="av-man rng" min="0" max="100" value="${ini.avanco}" oninput="avRecalc(this)">
@@ -834,7 +844,7 @@ function blocoAvanco(o, ini, cb) {
 }
 function lerAvanco(b) {
   const modo = b.dataset.modo, etapas = {}, pesos = [];
-  b.querySelectorAll('[data-et]').forEach(r => { etapas[r.dataset.et] = +r.value; pesos.push({ id: r.dataset.et, peso: +r.dataset.peso }); });
+  b.querySelectorAll('[data-et]').forEach(r => { etapas[r.dataset.et] = r.checked ? 100 : 0; pesos.push({ id: r.dataset.et, horas: +r.dataset.horas }); });
   const manual = modo === 'etapas' && b.querySelector('.av-ck-in').checked;
   const calc = calcAvanco(pesos, etapas);
   const avanco = modo === 'total' || manual ? +b.querySelector('.av-man').value : calc;
@@ -842,7 +852,7 @@ function lerAvanco(b) {
 }
 function avRecalc(el) {
   const b = el.closest('.av-bloco');
-  b.querySelectorAll('[data-et]').forEach(r => { r.closest('.et-sl').querySelector('.et-v').textContent = r.value + '%'; });
+  b.querySelectorAll('[data-et]').forEach(r => { r.closest('.et-sl').querySelector('.et-v').textContent = r.checked ? 'Concluída' : 'Pendente'; });
   const v = lerAvanco(b);
   const box = b.querySelector('.av-manual'); if (box) box.hidden = !v.manual;
   if (el.classList.contains('av-ck-in') && v.manual) b.querySelector('.av-man').value = v.calc;
@@ -882,16 +892,16 @@ function salvarAjusteAvanco(e, id) {
 // Folha "Etapas da obra": nome, peso e situação atual de cada etapa
 function linhaEtapa(e, pct) {
   return `<div class="et-row" data-id="${e.id || uid()}"><input class="in et-nome" placeholder="Nome da etapa" value="${esc(e.nome || '')}" required>
-    <input class="in et-peso" type="number" min="0" step="1" inputmode="numeric" placeholder="Peso" value="${e.peso ?? ''}" oninput="somaPesos()">
-    <input class="in et-pct" type="number" min="0" max="100" step="5" inputmode="numeric" placeholder="%" value="${pct ?? 0}">
+    <input class="in et-peso" type="number" min="0" step="0.5" inputmode="decimal" placeholder="—" value="${+e.horas > 0 ? e.horas : ''}" oninput="somaPesos()">
+    <label class="et-feita"><input type="checkbox" class="et-pct" ${feita(pct) ? 'checked' : ''} onchange="somaPesos()"></label>
     <button type="button" class="icon-btn" onclick="this.parentNode.remove();somaPesos()" aria-label="Remover etapa">×</button></div>`;
 }
 function editarEtapas(id) {
   const o = db.obras.find(x => x.id === id), pcts = etapasAtuais(o);
-  const ets = (o.etapas || []).length ? o.etapas : [{ nome: '', peso: '' }];
+  const ets = (o.etapas || []).length ? o.etapas : [{ nome: '' }];
   abrirFolha(`<form class="sheet sheet-lg" onsubmit="salvarEtapas(event,'${id}')"><div class="grab"></div><h3>Etapas da obra</h3>
-    <p class="muted small" style="margin:0 0 14px">O avanço da obra é a soma de <b>peso × % concluído</b> de cada etapa. O peso pode ser em % do orçamento, em horas ou em qualquer número: o app faz a proporção.</p>
-    <div class="et-cab"><span>Etapa</span><span>Peso</span><span>% feito</span><span></span></div>
+    <p class="muted small" style="margin:0 0 14px">Cadastre as etapas e marque as concluídas. O avanço é a parte das etapas já concluídas: com 4 etapas, cada uma vale 25%. Se quiser dar peso, preencha as <b>horas estimadas</b> de <b>todas</b> as etapas: aí cada uma vale proporcional às horas.</p>
+    <div class="et-cab"><span>Etapa</span><span>Horas est.</span><span>Feita</span><span></span></div>
     <div id="etLista">${ets.map(e => linhaEtapa(e, pcts[e.id])).join('')}</div>
     <button type="button" class="btn sm sec2" style="margin:6px 0 12px" onclick="document.getElementById('etLista').insertAdjacentHTML('beforeend',linhaEtapa({},0));somaPesos()">${I.plus} Adicionar etapa</button>
     <p class="muted small" id="etSoma" style="margin:0 0 14px"></p>
@@ -900,24 +910,25 @@ function editarEtapas(id) {
 }
 function somaPesos() {
   const el = document.getElementById('etSoma'); if (!el) return;
-  const t = [...document.querySelectorAll('.et-peso')].reduce((s, i) => s + (+i.value || 0), 0);
-  el.textContent = `Soma dos pesos: ${fmtN(t)}${t === 100 ? ' (100%)' : ' · o app transforma em %'}`;
+  const rows = [...document.querySelectorAll('.et-row')], hs = rows.map(r => +r.querySelector('.et-peso').value || 0);
+  const ets = rows.map((r, i) => ({ id: i, horas: hs[i] })), pc = Object.fromEntries(rows.map((r, i) => [i, r.querySelector('.et-pct').checked ? 100 : 0]));
+  const algum = hs.some(h => h > 0), todos = rows.length && hs.every(h => h > 0);
+  el.innerHTML = `Avanço com estas etapas: <b>${calcAvanco(ets, pc)}%</b> · ${todos ? `peso pelas horas (total ${fmtN(hs.reduce((a, b) => a + b, 0))} h)` : algum ? 'preencha as horas de todas as etapas para usar como peso; por enquanto conta cada etapa igual' : 'cada etapa vale igual'}`;
 }
 // Reparte um avanço total pelas etapas, em ordem (usado nos dados de exemplo)
 function distribuir(etapas, av) {
-  const tot = etapas.reduce((t, e) => t + (+e.peso || 0), 0) || 1; let resto = av / 100 * tot; const r = {};
-  etapas.forEach(e => { const p = +e.peso || 0, f = p ? Math.max(0, Math.min(1, resto / p)) : 0; r[e.id] = Math.round(f * 20) * 5; resto -= p * f; });
+  const tot = etapas.reduce((t, e) => t + pesoEt(etapas, e), 0) || 1; let resto = av / 100 * tot; const r = {};
+  etapas.forEach(e => { const p = pesoEt(etapas, e); r[e.id] = resto >= p - 1e-9 ? 100 : 0; resto -= p; });
   return r;
 }
 function salvarEtapas(e, id) {
   e.preventDefault();
   const o = db.obras.find(x => x.id === id), antes = etapasAtuais(o);
-  const linhas = [...document.querySelectorAll('.et-row')].map(r => ({ id: r.dataset.id, nome: r.querySelector('.et-nome').value.trim(), peso: +r.querySelector('.et-peso').value || 0, pct: Math.max(0, Math.min(100, +r.querySelector('.et-pct').value || 0)) })).filter(x => x.nome);
+  const linhas = [...document.querySelectorAll('.et-row')].map(r => ({ id: r.dataset.id, nome: r.querySelector('.et-nome').value.trim(), horas: +String(r.querySelector('.et-peso').value).replace(',', '.') || 0, pct: r.querySelector('.et-pct').checked ? 100 : 0 })).filter(x => x.nome);
   if (!linhas.length) return toast('Cadastre pelo menos uma etapa');
-  if (!linhas.some(x => x.peso > 0)) return toast('Informe o peso das etapas');
-  o.etapas = linhas.map(({ id, nome, peso }) => ({ id, nome, peso }));
+  o.etapas = linhas.map(({ id, nome, horas }) => (horas > 0 ? { id, nome, horas } : { id, nome }));
   const pcts = Object.fromEntries(linhas.map(x => [x.id, x.pct]));
-  const mudou = linhas.some(x => (antes[x.id] ?? -1) !== x.pct);
+  const mudou = linhas.some(x => (antes[x.id] ?? -1) !== x.pct) || calcAvanco(o.etapas, pcts) !== avancoAtual(o, registrosAvanco(o)).avanco;
   if (mudou) {
     const u = eu(); o.ajustesAvanco = o.ajustesAvanco || [];
     o.ajustesAvanco.push({ id: uid(), data: hoje(), criado: new Date().toISOString(), etapas: pcts, avanco: calcAvanco(o.etapas, pcts), manual: false, motivo: 'Etapas da obra atualizadas', autor: u.nome, autorId: u.id });
@@ -1253,11 +1264,11 @@ function telaObra(id) {
       <p class="nota">${I.check.replace('<svg', '<svg width="16" height="16"')}<span>Tudo em % do total: avanço físico da obra, horas consumidas do orçamento e o planejado pelo prazo. Toque no gráfico para ver cada dia.</span></p>
     </div>
     <div class="card reveal" style="--i:3;margin-top:16px"><div class="card-h"><h3>Etapas da obra</h3>${podeAvanco(o) ? `<div class="row" style="gap:8px"><button class="btn sm sec2" onclick="editarEtapas('${o.id}')">${I.edit} Etapas</button><button class="btn sm" onclick="atualizarAvanco('${o.id}')">Atualizar avanço</button></div>` : ''}</div>
-      ${et.length ? barrasH(et.map(e => ({ rot: e.nome, sub: `peso ${pesoPct(o, e)}% · vale ${Math.round(pesoPct(o, e) * (pcs[e.id] || 0) / 100)} p.p. do total`, v: pcs[e.id] || 0, cor: 'var(--s2)' })), { max: 100, fmt: v => v + '%' })
+      ${et.length ? barrasH(et.map(e => ({ rot: e.nome, sub: `${feita(pcs[e.id]) ? 'Concluída' : 'Pendente'} · ${descPeso(o, e)}`, v: feita(pcs[e.id]) ? 100 : 0, cor: 'var(--s2)' })), { max: 100, fmt: v => v + '%' })
         : `<div class="empty" style="padding:16px 8px">Nenhuma etapa cadastrada: o avanço é informado direto no diário.${podeAvanco(o) ? `<br><button class="btn sm" style="margin-top:12px" onclick="editarEtapas('${o.id}')">${I.plus} Cadastrar etapas</button>` : ''}</div>`}
       ${s.at.modo === 'manual' ? `<div class="alert warn" style="margin:14px 0 0">${I.alert}<span>Avanço ajustado manualmente para <b>${s.avanco}%</b> em ${fmtData(s.at.ult.data)}${s.at.ult.autor ? ' por ' + esc(s.at.ult.autor) : ''}: ${esc(s.at.ult.motivo)}</span></div>` : ''}
       ${histAv.length ? `<div class="hist"><b>Últimas atualizações</b>${histAv.map(r => `<div class="hist-i"><span>${fmtData(r.data)}</span><span class="grow">${esc(r.motivo || 'Atualização')}${r.autor ? ' · ' + esc(r.autor) : ''}${r.manual ? ' <span class="pill off">manual</span>' : ''}</span><b>${r.avanco}%</b></div>`).join('')}</div>` : ''}
-      ${et.length ? `<p class="nota">${I.check.replace('<svg', '<svg width="16" height="16"')}<span>Avanço da obra = soma de peso × % feito de cada etapa. O encarregado atualiza as etapas no diário; quando houver alteração (escopo, medição do cliente), use <b>Atualizar avanço</b>.</span></p>` : ''}
+      ${et.length ? `<p class="nota">${I.check.replace('<svg', '<svg width="16" height="16"')}<span>Avanço da obra = parte das etapas concluídas${porHoras(et) ? ', com peso pelas horas estimadas' : ' (cada etapa vale igual)'}. O encarregado marca as etapas concluídas no diário; quando houver alteração (escopo, medição do cliente), use <b>Atualizar avanço</b>.</span></p>` : ''}
     </div>
     <div class="tabs" style="margin-top:18px">${[['diarios', 'Diários (' + s.ds.length + ')'], ['equipe', 'Horas por pessoa'], ['ocorr', 'Ocorrências']].map(([k, n]) => `<button class="${abaObra === k ? 'on' : ''}" onclick="abaObra='${k}';telaObra('${o.id}')">${n}</button>`).join('')}</div>
     ${abaObra === 'diarios' ? `<div class="list">${s.ds.map((d, i, a) => liDiario(d, i, a, true)).join('') || '<div class="empty">Nenhum diário lançado.</div>'}</div>` : ''}
@@ -1489,7 +1500,7 @@ function telaDiario(id) {
         <dt>Lançado por</dt><dd>${esc(d.autor || '')}</dd>
       </dl>
     </div>
-    ${d.etapas && (o.etapas || []).length ? `<div class="sec">Avanço por etapa</div><div class="card">${barrasH((o.etapas || []).filter(e => e.id in d.etapas).map(e => ({ rot: e.nome, sub: 'peso ' + pesoPct(o, e) + '%', v: +d.etapas[e.id] || 0, cor: 'var(--s2)' })), { max: 100, fmt: v => v + '%' })}</div>` : ''}
+    ${d.etapas && (o.etapas || []).length ? `<div class="sec">Avanço por etapa</div><div class="card">${barrasH((o.etapas || []).filter(e => e.id in d.etapas).map(e => ({ rot: e.nome, sub: descPeso(o, e), v: feita(d.etapas[e.id]) ? 100 : 0, cor: 'var(--s2)' })), { max: 100, fmt: v => v ? 'Concluída' : 'Pendente' })}</div>` : ''}
     <div class="sec">Serviços executados</div>
     <div class="card pre">${esc(d.atividades)}</div>
     <div class="sec">Equipe (${d.equipe.length})</div>
