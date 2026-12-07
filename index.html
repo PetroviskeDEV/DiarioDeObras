@@ -149,10 +149,11 @@ main{padding:16px 16px 112px;max-width:1200px;margin:0 auto}
 @media (display-mode:standalone){ .install{display:none!important} }
 
 /* ================= HERO (faixa de destaque) ================= */
-.hero{position:relative;overflow:hidden;background:#1c1c1e;color:#fff;margin:-16px -16px 16px;padding:22px 18px 24px;border-bottom:3px solid var(--accent)}
-:root[data-tema="escuro"] .hero{background:#1d1d20}
-.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 24px);pointer-events:none}
-.hero::after{content:"";position:absolute;right:-80px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(226,35,26,.28),transparent 65%);pointer-events:none}
+.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#131315 0%,#1b1b1e 55%,#221919 100%);color:#fff;margin:-16px -16px 16px;padding:22px 18px 24px;border-bottom:3px solid var(--accent)}
+/* "MAX" da marca como marca d'água, à direita */
+.hero::before{content:"";position:absolute;right:-3%;top:50%;transform:translateY(-50%);width:min(560px,78%);aspect-ratio:508/148;background:url(marca/max-fundo.svg) no-repeat right center/contain;opacity:.11;pointer-events:none}
+.hero::after{content:"";position:absolute;right:-120px;bottom:-220px;width:520px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(226,35,26,.2),transparent);pointer-events:none}
+.login .hero::before{display:none}
 .hero-in{position:relative;z-index:1;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
 .hero-txt{min-width:0;flex:1 1 280px}
 .hero h2{margin:6px 0 4px;font-size:25px;line-height:1.15;letter-spacing:-.025em;font-weight:800}
@@ -173,6 +174,27 @@ main{padding:16px 16px 112px;max-width:1200px;margin:0 auto}
   .hero{margin:0 0 20px;border-radius:20px;padding:30px 32px;border-bottom:0;box-shadow:inset 0 -3px 0 var(--accent),var(--sh)}
   .hero h2{font-size:30px}
 }
+
+/* topo no modo claro: fundo claro, "MAX" da marca suave e texto escuro (a tela de login continua escura) */
+:root[data-tema="claro"] main .hero{background:linear-gradient(110deg,#ffffff 0%,#f6f6f7 55%,#fbeeed 100%);color:var(--ink)}
+:root[data-tema="claro"] main .hero::before{opacity:.08}
+:root[data-tema="claro"] main .hero::after{background:radial-gradient(closest-side,rgba(226,35,26,.09),transparent)}
+:root[data-tema="claro"] main .hero p{color:var(--ink2)}
+:root[data-tema="claro"] main .hero p b.neg{color:var(--bad2)}
+:root[data-tema="claro"] main .eyebrow{color:var(--muted)}
+:root[data-tema="claro"] main .hero .btn.glass{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+:root[data-tema="claro"] main .hero .btn.glass:hover{background:var(--hover)}
+:root[data-tema="claro"] main .hero .cc,:root[data-tema="claro"] main .hero .badge{background:rgba(0,0,0,.06);color:var(--ink)}
+:root[data-tema="claro"] main .hero .b-ok{color:var(--ok)}
+:root[data-tema="claro"] main .hero .b-warn{color:var(--warn)}
+:root[data-tema="claro"] main .hero .b-bad{color:var(--bad2)}
+:root[data-tema="claro"] main .hero .b-done{color:var(--done)}
+:root[data-tema="claro"] main .hero-stats{background:rgba(0,0,0,.07)}
+:root[data-tema="claro"] main .hero-stats>div{background:rgba(255,255,255,.75)}
+:root[data-tema="claro"] main .hero-stats span,:root[data-tema="claro"] main .hero-stats b small{color:var(--muted)}
+:root[data-tema="claro"] main .mes-nav{background:#fff;box-shadow:inset 0 0 0 1px var(--line2)}
+:root[data-tema="claro"] main .mes-nav .icon-btn{color:var(--ink)}
+:root[data-tema="claro"] main .mes-nav .icon-btn:hover{background:var(--hover)}
 
 /* ================= BLOCOS ================= */
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin-bottom:14px;border:1px solid var(--line)}
@@ -411,7 +433,103 @@ a.li:hover,label.li:hover{background:var(--hover)}
 .et-sl small{font-weight:500}
 .av-ck{margin:12px 0 6px;cursor:pointer;align-items:flex-start;line-height:1.4}
 .av-ck input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
-.et-cab,.et-row{display:grid;grid-template-columns:1fr 70px 70px 34px;gap:8px;align-items:center}
+.et-cab,.et-row{display:grid;grid-template-columns:1fr 34px;gap:8px;align-items:center}
+.et-row .et-seg{grid-column:1/-1}
+.et-seg{display:flex;width:100%;margin:8px 0 6px}
+.et-seg button{flex:1 1 0;padding:8px 6px;font-size:13px}
+.et-row{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.et-lista{display:grid}
+.et-li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.et-li:first-child{border-top:0}
+.et-li b{display:block;font-size:14px;font-weight:600}
+.et-li small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.pill.and{background:color-mix(in srgb,var(--s1) 15%,transparent);color:var(--s1)}
+/* tela do cliente */
+.cli-prog{display:grid;grid-template-columns:auto 1fr;gap:18px 26px;align-items:center;padding:22px}
+.cli-anel{text-align:center}
+.cli-anel .anel{margin:0 auto}
+.cli-fatos{display:grid;gap:14px}
+.cli-fatos>div{display:flex;gap:12px;align-items:center}
+.cli-fatos>div>span{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--s2) 14%,transparent);color:var(--s2)}
+.cli-fatos svg{width:19px;height:19px}
+.cli-fatos b{display:block;font-size:15px;font-weight:800}
+.cli-fatos small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.cli-barra{grid-column:1/-1;height:10px;border-radius:99px;background:var(--track);overflow:hidden}
+.cli-barra u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--s2),color-mix(in srgb,var(--s2) 70%,#fff));animation:cresce 1.2s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+@media (max-width:600px){.cli-prog{grid-template-columns:1fr;justify-items:center;text-align:left}.cli-fatos{width:100%}}
+.cli-g{align-items:start}
+.cli-et{list-style:none;margin:0;padding:0;position:relative}
+.cli-et li{position:relative;display:flex;gap:14px;align-items:center;padding:9px 0}
+.cli-et li:not(:last-child)::after{content:"";position:absolute;left:13px;top:38px;bottom:-10px;width:2px;background:var(--line2)}
+.cli-et li.et-conc:not(:last-child)::after{background:var(--s2)}
+.cli-et i{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line2);background:var(--card);position:relative;z-index:1}
+.cli-et i svg{width:16px;height:16px}
+.cli-et .et-conc i{background:var(--s2);border-color:var(--s2);color:#fff}
+.cli-et .et-and i{border-color:var(--s1)}
+.cli-et .et-and i::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--s1);animation:cliPulsa 1.6s ease-in-out infinite}
+@keyframes cliPulsa{50%{transform:scale(.6);opacity:.5}}
+.cli-et b{display:block;font-size:14.5px;font-weight:700}
+.cli-et small{display:block;font-size:12px;color:var(--muted)}
+.cli-et .et-and small{color:var(--s1);font-weight:700}
+.cli-et .et-conc small{color:var(--ok)}
+.cli-et .et-nao b{color:var(--muted);font-weight:600}
+.cli-dia{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.cli-dia:first-of-type{border-top:0;padding-top:0}
+.cli-data{width:46px;flex:none;text-align:center;background:var(--card2);border-radius:10px;padding:6px 0;align-self:flex-start}
+.cli-data b{display:block;font-size:18px;font-weight:800;line-height:1.1}
+.cli-data span{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted)}
+.cli-dsem{font-size:12px;font-weight:700;text-transform:capitalize;color:var(--muted)}
+.cli-dia p{margin:3px 0 0;font-size:14px;line-height:1.45}
+.cli-fts{display:flex;gap:6px;margin-top:8px;align-items:center}
+.cli-fts img{width:58px;height:58px;border-radius:8px;object-fit:cover;cursor:zoom-in}
+.cli-fts span{font-size:12px;font-weight:700;color:var(--muted);padding:0 4px}
+.oc-cli-card .oc-met{grid-template-columns:repeat(2,1fr);padding-bottom:16px}
+/* obra: bloco de lançamento rápido (encarregado) */
+.lanc-grid{display:grid;gap:14px}
+@media (min-width:880px){.lanc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1400px){.lanc-grid{grid-template-columns:repeat(3,1fr)}}
+.lanc-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.lanc-capa{position:relative;display:block;height:150px;background:var(--card2);color:var(--muted);text-decoration:none;overflow:hidden}
+.lanc-capa img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.lanc-capa:hover img{transform:scale(1.03)}
+.lanc-capa>svg{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:30px;height:30px;opacity:.45}
+.lanc-capa .pill{position:absolute;top:10px;right:10px}
+.lanc-capa .pill.off{background:rgba(0,0,0,.6);color:#fff}
+.lanc-capa .pill.ok{background:rgba(0,0,0,.6);color:#4ade80}
+.lanc-nome{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 11px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
+.lanc-capa.vazia .lanc-nome{background:none;color:var(--ink)}
+.lanc-nome b{display:block;font-size:16px;font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lanc-nome small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.lanc-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.lanc-acts .lanc-pri{grid-column:1/-1}
+.lanc-acts .btn{padding:12px 10px;cursor:pointer}
+.lanc-acts svg{width:19px;height:19px}
+.lanc-nota{display:block;color:var(--muted);font-size:12px;margin-top:12px}
+.li-foto{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}
+/* galeria de fotos da obra */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (min-width:700px){.gal{grid-template-columns:repeat(5,1fr)}}
+.gal figure{position:relative;margin:0;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--card2);cursor:zoom-in}
+.gal figure:first-child{grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:11.5px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+/* capa com foto no card da obra */
+.oc-capa{position:relative;margin:-18px -18px 0 -22px;height:170px;background:var(--card2);overflow:hidden;z-index:1}
+.oc-capa img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ocard:hover .oc-capa img{transform:scale(1.03)}
+.oc-capa.vazia{height:110px;display:grid;place-items:center;color:var(--muted);font-size:12.5px;font-weight:600}
+.oc-capa.vazia>span:first-child{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-26px}
+.oc-capa.vazia svg{width:26px;height:26px;opacity:.5}
+.oc-capa-n{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}
+.oc-capa-n svg{width:14px;height:14px}
+.oc-capa-av{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 10px;padding:26px 16px 12px 22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.oc-capa.vazia .oc-capa-av{color:var(--ink);background:none}
+.oc-capa-av span{font-size:12px;font-weight:600;opacity:.9}
+.oc-capa-av b{font-size:20px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.oc-capa-av i{grid-column:1/-1;height:6px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden;margin-top:6px}
+.oc-capa.vazia .oc-capa-av i{background:var(--track)}
+.oc-capa-av u{display:block;height:100%;border-radius:99px;background:var(--s2)}
 .et-cab{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
 .et-row{margin-bottom:8px}
 .et-row .in{padding:9px 10px;min-height:42px}
@@ -507,13 +625,13 @@ textarea.in{min-height:100px;resize:vertical}
 
 /* login */
 .login{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
-.login .hero{margin:0;border-radius:0;background:#1c1c1e;color:#fff;padding:calc(env(safe-area-inset-top) + 36px) 24px 64px;border-bottom:4px solid var(--accent);box-shadow:none;display:block}
+.login .hero{margin:0;border-radius:0;background:#1c1c1e;color:#fff;padding:calc(env(safe-area-inset-top) + 36px) 24px 32px;border-bottom:4px solid var(--accent);box-shadow:none;display:block}
 .login .logo{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
 .login .logo img.wordmark{width:min(300px,78vw);height:auto}
 .login .app-name{position:relative;z-index:1;margin-top:14px;color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px}
 .login .app-name::before{content:"";width:18px;height:3px;background:var(--accent);border-radius:2px}
 .login .pitch{display:none}
-.login .side{padding:0 16px 32px;margin-top:-40px;position:relative;z-index:2}
+.login .side{padding:24px 16px 32px;position:relative;z-index:2}
 .login .box{max-width:420px;margin:0 auto}
 .login .box h2{margin:0 0 4px;font-size:19px}
 .login .box>.btn{margin-top:4px}
@@ -677,6 +795,7 @@ const I = {
   cfg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   plus: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   chev: '<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',
+  galeria: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>',
   cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
   print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
@@ -786,9 +905,9 @@ function stats(o) {
   }
   return { ds, cons, avanco, tempo, pctH, proj, diasRest, st, label, motivos, saldo: o.horasOrcadas - cons, regs, at };
 }
-/* ---------- avanço físico: calculado por etapas com peso, com ajuste manual ----------
+/* ---------- avanço físico: calculado pelas etapas (todas valem igual), com ajuste manual ----------
    Cada medição (diário ou atualização avulsa na obra) guarda: % de cada etapa, total, se foi ajuste manual e o motivo.
-   O avanço atual da obra é a medição mais recente. Com etapas cadastradas, o total é recalculado pelos pesos atuais,
+   O avanço atual da obra é a medição mais recente. Com etapas cadastradas, o total é recalculado pelas etapas atuais,
    a não ser que a última medição seja um ajuste manual (ex.: aditivo de escopo, medição do cliente). */
 function registrosAvanco(o) {
   const ds = db.diarios.filter(d => d.obraId === o.id).map(d => ({ data: d.data, criado: d.criado || '', avanco: +d.avanco || 0, etapas: d.etapas, manual: !!d.avancoManual, motivo: d.motivoAvanco || '', autor: d.autor || '', origem: 'diario', id: d.id }));
@@ -801,8 +920,8 @@ function etapasAtuais(o, regs) {
   return r;
 }
 function calcAvanco(etapas, pcts) {
-  const tot = etapas.reduce((t, e) => t + (+e.peso || 0), 0); if (!tot) return 0;
-  return Math.round(etapas.reduce((t, e) => t + (+e.peso || 0) * (+pcts[e.id] || 0), 0) / tot);
+  if (!etapas.length) return 0; // todas as etapas valem o mesmo
+  return Math.round(etapas.reduce((t, e) => t + (+pcts[e.id] || 0), 0) / etapas.length);
 }
 function avancoAtual(o, regs) {
   const ult = regs[regs.length - 1];
@@ -812,7 +931,28 @@ function avancoAtual(o, regs) {
   return { avanco: calcAvanco(o.etapas, etapasAtuais(o, regs)), ult, modo: 'etapas' };
 }
 const podeAvanco = o => ['admin', 'enc'].includes(role()) && podeVer(o) && o.status !== 'concluida';
-const pesoPct = (o, e) => { const t = (o.etapas || []).reduce((s, x) => s + (+x.peso || 0), 0); return t ? Math.round(100 * (+e.peso || 0) / t) : 0; };
+// Situação de cada etapa: não iniciada (0%), em andamento (conta metade) ou concluída (100%).
+// Por dentro continua sendo um %, então medições antigas (ex.: 35%) seguem valendo como "em andamento".
+const ET_AND = 50;
+const etSit = p => p >= 100 ? 'conc' : p > 0 ? 'and' : 'nao';
+const ET_SIT = { nao: ['Não iniciada', 'off'], and: ['Em andamento', 'and'], conc: ['Concluída', 'ok'] };
+const pillEt = p => { const [t, c] = ET_SIT[etSit(+p || 0)]; return `<span class="pill ${c}">${t}</span>`; };
+function segEtapa(v) {
+  const sit = etSit(v), and = v > 0 && v < 100 ? v : ET_AND;
+  return `<div class="seg et-seg">${[['nao', 0], ['and', and], ['conc', 100]].map(([k, p]) => `<button type="button" class="${sit === k ? 'on' : ''}" data-p="${p}" onclick="etMarcar(this)">${ET_SIT[k][0]}</button>`).join('')}</div>`;
+}
+function etMarcar(b) {
+  const box = b.closest('.et-sl, .et-row');
+  box.querySelectorAll('.et-seg button').forEach(x => x.classList.toggle('on', x === b));
+  const inp = box.querySelector('[data-et], .et-pct'); inp.value = b.dataset.p;
+  if (inp.dataset.et) avRecalc(inp);
+}
+function resumoEtapas(et, pcs) {
+  const n = { nao: 0, and: 0, conc: 0 }; et.forEach(e => n[etSit(+pcs[e.id] || 0)]++);
+  return `${plural(n.conc, 'concluída', 'concluídas')} · ${n.and} em andamento · ${plural(n.nao, 'não iniciada', 'não iniciadas')}`;
+}
+// Fotos da obra (todas as dos diários), da mais nova para a mais antiga
+const fotosObra = o => db.diarios.filter(d => d.obraId === o.id && (d.fotos || []).length).sort((a, b) => b.data.localeCompare(a.data)).flatMap(d => d.fotos.map((src, i) => ({ src, i, d })));
 
 // Bloco de lançamento (usado no diário e em "Atualizar avanço")
 function blocoAvanco(o, ini, cb) {
@@ -824,8 +964,9 @@ function blocoAvanco(o, ini, cb) {
   const pc = ini.etapas || {};
   return `<div class="av-bloco" data-modo="etapas" ${cb ? `data-cb="${cb}"` : ''}>
     <div class="av-head"><span>Avanço da obra <small class="av-modo">${ini.manual ? `ajuste manual · pelas etapas daria ${calcAvanco(et, pc)}%` : 'calculado pelas etapas'}</small></span><b class="av-tot">${ini.avanco}%</b></div>
-    ${et.map(e => { const v = +pc[e.id] || 0; return `<div class="et-sl"><div class="row"><span class="grow"><b>${esc(e.nome)}</b> <small class="muted">peso ${pesoPct(o, e)}%</small></span><b class="et-v">${v}%</b></div>
-      <input type="range" class="rng" min="0" max="100" step="5" value="${v}" data-et="${e.id}" data-peso="${+e.peso || 0}" oninput="avRecalc(this)"></div>`; }).join('')}
+    ${et.map(e => { const v = +pc[e.id] || 0; return `<div class="et-sl"><div class="row"><span class="grow"><b>${esc(e.nome)}</b></span></div>
+      ${segEtapa(v)}<input type="hidden" value="${v}" data-et="${e.id}"></div>`; }).join('')}
+    <p class="muted small" style="margin:8px 0 0">Todas as etapas valem o mesmo: concluída conta inteira, em andamento conta metade.</p>
     <label class="row small av-ck"><input type="checkbox" class="av-ck-in" ${ini.manual ? 'checked' : ''} onchange="avRecalc(this)"><span>Ajustar o total manualmente <span class="muted">(alteração de escopo, medição do cliente…)</span></span></label>
     <div class="av-manual" ${ini.manual ? '' : 'hidden'}>
       <input type="range" class="av-man rng" min="0" max="100" value="${ini.avanco}" oninput="avRecalc(this)">
@@ -834,7 +975,7 @@ function blocoAvanco(o, ini, cb) {
 }
 function lerAvanco(b) {
   const modo = b.dataset.modo, etapas = {}, pesos = [];
-  b.querySelectorAll('[data-et]').forEach(r => { etapas[r.dataset.et] = +r.value; pesos.push({ id: r.dataset.et, peso: +r.dataset.peso }); });
+  b.querySelectorAll('[data-et]').forEach(r => { etapas[r.dataset.et] = +r.value; pesos.push({ id: r.dataset.et }); });
   const manual = modo === 'etapas' && b.querySelector('.av-ck-in').checked;
   const calc = calcAvanco(pesos, etapas);
   const avanco = modo === 'total' || manual ? +b.querySelector('.av-man').value : calc;
@@ -842,7 +983,6 @@ function lerAvanco(b) {
 }
 function avRecalc(el) {
   const b = el.closest('.av-bloco');
-  b.querySelectorAll('[data-et]').forEach(r => { r.closest('.et-sl').querySelector('.et-v').textContent = r.value + '%'; });
   const v = lerAvanco(b);
   const box = b.querySelector('.av-manual'); if (box) box.hidden = !v.manual;
   if (el.classList.contains('av-ck-in') && v.manual) b.querySelector('.av-man').value = v.calc;
@@ -879,43 +1019,34 @@ function salvarAjusteAvanco(e, id) {
   document.querySelector('.sheet-bg')?.remove(); toast('Avanço atualizado: ' + v.avanco + '%'); render();
 }
 
-// Folha "Etapas da obra": nome, peso e situação atual de cada etapa
+// Folha "Etapas da obra": nome e situação atual de cada etapa
 function linhaEtapa(e, pct) {
   return `<div class="et-row" data-id="${e.id || uid()}"><input class="in et-nome" placeholder="Nome da etapa" value="${esc(e.nome || '')}" required>
-    <input class="in et-peso" type="number" min="0" step="1" inputmode="numeric" placeholder="Peso" value="${e.peso ?? ''}" oninput="somaPesos()">
-    <input class="in et-pct" type="number" min="0" max="100" step="5" inputmode="numeric" placeholder="%" value="${pct ?? 0}">
-    <button type="button" class="icon-btn" onclick="this.parentNode.remove();somaPesos()" aria-label="Remover etapa">×</button></div>`;
+    <button type="button" class="icon-btn" onclick="this.parentNode.remove()" aria-label="Remover etapa">×</button>
+    ${segEtapa(+pct || 0)}<input type="hidden" class="et-pct" value="${+pct || 0}"></div>`;
 }
 function editarEtapas(id) {
   const o = db.obras.find(x => x.id === id), pcts = etapasAtuais(o);
-  const ets = (o.etapas || []).length ? o.etapas : [{ nome: '', peso: '' }];
+  const ets = (o.etapas || []).length ? o.etapas : [{ nome: '' }];
   abrirFolha(`<form class="sheet sheet-lg" onsubmit="salvarEtapas(event,'${id}')"><div class="grab"></div><h3>Etapas da obra</h3>
-    <p class="muted small" style="margin:0 0 14px">O avanço da obra é a soma de <b>peso × % concluído</b> de cada etapa. O peso pode ser em % do orçamento, em horas ou em qualquer número: o app faz a proporção.</p>
-    <div class="et-cab"><span>Etapa</span><span>Peso</span><span>% feito</span><span></span></div>
+    <p class="muted small" style="margin:0 0 14px">Marque cada etapa como <b>não iniciada</b>, <b>em andamento</b> (conta metade) ou <b>concluída</b> (conta inteira). Todas as etapas valem o mesmo e o app calcula o % da obra.</p>
+    <div class="et-cab"><span>Etapa</span><span></span></div>
     <div id="etLista">${ets.map(e => linhaEtapa(e, pcts[e.id])).join('')}</div>
-    <button type="button" class="btn sm sec2" style="margin:6px 0 12px" onclick="document.getElementById('etLista').insertAdjacentHTML('beforeend',linhaEtapa({},0));somaPesos()">${I.plus} Adicionar etapa</button>
-    <p class="muted small" id="etSoma" style="margin:0 0 14px"></p>
+    <button type="button" class="btn sm sec2" style="margin:6px 0 12px" onclick="document.getElementById('etLista').insertAdjacentHTML('beforeend',linhaEtapa({},0))">${I.plus} Adicionar etapa</button>
     <button class="btn block">Salvar etapas</button></form>`);
-  somaPesos();
-}
-function somaPesos() {
-  const el = document.getElementById('etSoma'); if (!el) return;
-  const t = [...document.querySelectorAll('.et-peso')].reduce((s, i) => s + (+i.value || 0), 0);
-  el.textContent = `Soma dos pesos: ${fmtN(t)}${t === 100 ? ' (100%)' : ' · o app transforma em %'}`;
 }
 // Reparte um avanço total pelas etapas, em ordem (usado nos dados de exemplo)
 function distribuir(etapas, av) {
-  const tot = etapas.reduce((t, e) => t + (+e.peso || 0), 0) || 1; let resto = av / 100 * tot; const r = {};
-  etapas.forEach(e => { const p = +e.peso || 0, f = p ? Math.max(0, Math.min(1, resto / p)) : 0; r[e.id] = Math.round(f * 20) * 5; resto -= p * f; });
+  let resto = av / 100 * etapas.length; const r = {};
+  etapas.forEach(e => { const p = 1, f = Math.max(0, Math.min(1, resto)); r[e.id] = f >= .999 ? 100 : f > 0 ? 50 : 0; resto -= p * f; });
   return r;
 }
 function salvarEtapas(e, id) {
   e.preventDefault();
   const o = db.obras.find(x => x.id === id), antes = etapasAtuais(o);
-  const linhas = [...document.querySelectorAll('.et-row')].map(r => ({ id: r.dataset.id, nome: r.querySelector('.et-nome').value.trim(), peso: +r.querySelector('.et-peso').value || 0, pct: Math.max(0, Math.min(100, +r.querySelector('.et-pct').value || 0)) })).filter(x => x.nome);
+  const linhas = [...document.querySelectorAll('.et-row')].map(r => ({ id: r.dataset.id, nome: r.querySelector('.et-nome').value.trim(), pct: Math.max(0, Math.min(100, +r.querySelector('.et-pct').value || 0)) })).filter(x => x.nome);
   if (!linhas.length) return toast('Cadastre pelo menos uma etapa');
-  if (!linhas.some(x => x.peso > 0)) return toast('Informe o peso das etapas');
-  o.etapas = linhas.map(({ id, nome, peso }) => ({ id, nome, peso }));
+  o.etapas = linhas.map(({ id, nome }) => ({ id, nome }));
   const pcts = Object.fromEntries(linhas.map(x => [x.id, x.pct]));
   const mudou = linhas.some(x => (antes[x.id] ?? -1) !== x.pct);
   if (mudou) {
@@ -1045,6 +1176,7 @@ function entrar(e) {
   sess = { userId: u.id };
   localStorage.setItem(SESS_KEY, JSON.stringify(sess));
   if (location.hash && location.hash !== '#/') location.hash = '#/'; else render();
+  if (typeof tutorialAuto === 'function') tutorialAuto();
 }
 function sair() { sess = null; localStorage.removeItem(SESS_KEY); history.replaceState(null, '', location.pathname); render(); }
 
@@ -1059,7 +1191,6 @@ const plural = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
 function kpi(ic, rot, n, f, txt, rodape, tom, i, rodCls) {
   return `<div class="kpi reveal ${tom || ''}" style="--i:${i || 0}"><div class="kpi-ic">${ic}</div><span>${rot}</span><b ${n != null ? `data-n="${n}" data-f="${f}"` : ''}>${txt}</b>${rodape ? `<small class="${rodCls || ''}">${rodape}</small>` : ''}</div>`;
 }
-const LEG_OBRA = `<div class="legenda"><span><i style="background:var(--s2)"></i>Avanço físico</span><span><i style="background:var(--s1)"></i>Horas consumidas</span><span><i class="tick"></i>Prazo decorrido</span></div>`;
 const pessoasObra = s => new Set(s.ds.flatMap(d => d.equipe.map(e => e.funcId))).size;
 
 function telaPainel() {
@@ -1070,22 +1201,8 @@ function telaPainel() {
   ativas.sort((a, b) => ordem[a.s.st] - ordem[b.s.st] || a.o.orcamento.localeCompare(b.o.orcamento));
   const meus = db.diarios.filter(d => podeVer(obraDe(d)));
   const H = hoje(), mes = H.slice(0, 7);
-  const hMes = meus.filter(d => d.data.startsWith(mes)).reduce((t, d) => t + horasDiario(d), 0);
-  const dAnt = new Date(); dAnt.setDate(1); dAnt.setMonth(dAnt.getMonth() - 1);
-  const mesAnt = iso(dAnt).slice(0, 7), diaLim = H.slice(8);
-  const hAnt = meus.filter(d => d.data.startsWith(mesAnt) && d.data.slice(8) <= diaLim).reduce((t, d) => t + horasDiario(d), 0);
-  const delta = hAnt ? Math.round(100 * (hMes - hAnt) / hAnt) : null;
   const atras = ativas.filter(x => x.s.st === 'bad').length, atencao = ativas.filter(x => x.s.st === 'warn').length;
   const lancHoje = ativas.filter(x => x.s.ds.some(d => d.data === H)).length;
-  const ultDia = meus.map(d => d.data).filter(d => d <= H).sort().pop();
-  const emCampo = ultDia ? new Set(meus.filter(d => d.data === ultDia).flatMap(d => d.equipe.map(e => e.funcId))).size : 0;
-  const ult = [...meus].sort((a, b) => (b.data + b.criado).localeCompare(a.data + a.criado)).slice(0, 6);
-  const sem0 = inicioSemana(H), semanas = Array.from({ length: 8 }, (_, i) => addDias(sem0, -7 * (7 - i)));
-  const porSem = semanas.map(w => ({ w, h: meus.filter(d => d.data >= w && d.data < addDias(w, 7)).reduce((t, d) => t + horasDiario(d), 0) }));
-  const lim30 = addDias(H, -30), ocs = {};
-  meus.filter(d => d.data > lim30).forEach(d => d.ocorrencias.forEach(x => { ocs[x] = (ocs[x] || 0) + 1; }));
-  const pf = {}; meus.filter(d => d.data.startsWith(mes)).forEach(d => d.equipe.forEach(e => { pf[e.funcId] = (pf[e.funcId] || 0) + horasPessoa(e); }));
-  const top = Object.entries(pf).sort((a, b) => b[1] - a[1]).slice(0, 6);
 
   const hero = `<div class="hero"><div class="hero-in">
       <div class="hero-txt"><span class="eyebrow">${dataLonga()}</span><h2>${saudacao()}, ${esc(u.nome.split(' ')[0])}</h2>
@@ -1093,39 +1210,17 @@ function telaPainel() {
       ${adm ? `<div class="hero-act"><button class="btn glass" onclick="go('#/equipe')">${I.team} Equipe</button><button class="btn" onclick="go('#/nova-obra')">${I.plus} Nova obra</button></div>` : ''}
     </div></div>`;
 
+  const uObra = ultimaObra();
+  const lancOrdem = ativas.map(x => x.o).sort((a, b) => (b === uObra) - (a === uObra));
   shell('Painel geral', ROLES[role()], `
-    <div class="kpis">
+    <div class="kpis k2">
       ${kpi(I.obras, 'Obras em andamento', ativas.length, 'n', ativas.length, plural(todas.length - ativas.length, 'concluída', 'concluídas'), 'tom-ink', 0)}
       ${kpi(I.alert, 'Obras atrasadas', atras, 'n', atras, atras ? 'precisam de ação' : 'nenhuma no momento', atras ? 'tom-bad' : 'tom-ok', 1)}
-      ${kpi(I.clock, 'Horas no mês', Math.round(hMes), 'h', fmtN(hMes) + ' h', delta === null ? nomeMesAno(mes) : `${delta >= 0 ? '▲' : '▼'} ${Math.abs(delta)}% vs. mesmo período do mês passado`, 'tom-blue', 2)}
-      ${kpi(I.team, 'Equipe em campo', emCampo, 'n', emCampo, ultDia ? (ultDia === H ? 'pessoas hoje' : 'pessoas em ' + fmtData(ultDia)) : 'sem lançamentos', 'tom-teal', 3)}
     </div>
-    <div class="card reveal" style="--i:2"><div class="card-h"><h3>Saúde das obras</h3>${LEG_OBRA}</div>
-      <div>${ativas.map(({ o, s }, i) => linhaSaude(o, s, i)).join('') || '<div class="empty">Nenhuma obra em andamento.</div>'}</div>
-      <p class="nota">${I.alert.replace('<svg', '<svg width="16" height="16"')}<span>Quando a barra de horas passa a de avanço físico, a obra está gastando mais horas do que produz. Se a marca do prazo passa do avanço, a obra está atrasada.</span></p></div>
-    <div class="grid2">
-      <div class="card reveal" style="--i:3"><div class="card-h"><h3>Horas apontadas por semana</h3><small>últimas 8 semanas · todas as obras</small></div>
-        ${grafico(colunas(porSem.map(x => ({ rot: ddmm(x.w), v: x.h, tip: `Semana de ${fmtData(x.w)}|var(--s1)~${fmtN(x.h)} h apontadas` })), { rotulos: 'ultimo', fmt: n => fmtN(n) + ' h' }), 220, 'Horas apontadas por semana')}</div>
-      <div class="card reveal" style="--i:4"><div class="card-h"><h3>Ocorrências e impedimentos</h3><small>últimos 30 dias</small></div>
-        ${barrasH(Object.entries(ocs).sort((a, b) => b[1] - a[1]).map(([n, c]) => ({ rot: n, v: c })), { cor: 'var(--ref)', fmt: c => plural(c, 'dia', 'dias'), vazio: 'Nenhuma ocorrência nos últimos 30 dias.' })}</div>
-    </div>
-    <div class="grid2">
-      <div class="card reveal" style="--i:5"><div class="card-h"><h3>Quem mais trabalhou no mês</h3>${adm ? '<a href="#/equipe">Ver equipe ›</a>' : `<small>${nomeMesAno(mes)}</small>`}</div>
-        ${barrasH(top.map(([fid, h]) => { const f = func(fid); return { rot: f.nome, sub: f.cargo, v: h, href: adm ? '#/funcionario/' + fid : null }; }), { fmt: h => fmtN(h) + ' h', vazio: 'Sem horas no mês.' })}</div>
-      <div class="card flush reveal" style="--i:6"><div class="card-h"><h3>Últimos diários</h3><a href="#/obras">Obras ›</a></div><div class="list flat">${ult.map(liDiario).join('') || '<div class="empty">Nenhum diário ainda.</div>'}</div></div>
-    </div>
+    ${['admin', 'enc'].includes(role()) ? blocoLancar(lancOrdem) : ''}
   `, { aba: 'painel', hero });
 }
 
-function linhaSaude(o, s, i) {
-  const dias = o.status === 'concluida' ? 'concluída' : s.diasRest >= 0 ? plural(s.diasRest, 'dia restante', 'dias restantes') : 'prazo vencido';
-  return `<a class="saude" href="#/obra/${o.id}" style="--i:${i}">
-    <div><div class="sd-id"><span class="cc">${esc(o.orcamento)}</span>${badge(s)}</div>
-      <div class="sd-nome" style="margin-top:6px"><b>${esc(o.nome)}</b><small>${esc(o.cliente)} · ${dias}</small></div></div>
-    ${bullet(o, s)}
-    <div class="sd-num"><div><b class="${s.saldo < 0 ? 'neg' : ''}">${fmtN(s.saldo)} h</b><small>saldo de horas</small></div><div><b>${pessoasObra(s)}</b><small>pessoas</small></div></div>
-  </a>`;
-}
 function anelMini(pct, done) {
   const p = Math.max(0, Math.min(100, pct || 0));
   return `<div class="oc-anel" title="Avanço físico: ${p}%"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="anel-t"/>${p > 0 ? `<circle cx="32" cy="32" r="27" class="anel-v" pathLength="100" transform="rotate(-90 32 32)" style="stroke:var(--s2);stroke-dasharray:${p} 100"/>` : ''}</svg>
@@ -1142,22 +1237,51 @@ function cardObra(o, s, i = 0) {
   const ultD = s.ds.map(d => d.data).sort().pop();
   const ids = [...new Set([...s.ds].sort((a, b) => b.data.localeCompare(a.data)).flatMap(d => d.equipe.map(e => e.funcId)))];
   const avs = ids.slice(0, 4).map(id => `<span class="av" style="--h:${[...id].reduce((t, c) => t + c.charCodeAt(0), 0) % 6}" title="${esc(func(id).nome)}">${iniciais(func(id).nome)}</span>`).join('') + (ids.length > 4 ? `<span class="av mais">+${ids.length - 4}</span>` : '');
-  return `<a class="ocard st-${s.st} reveal" style="--i:${i}" href="#/obra/${o.id}">
+  const fts = fotosObra(o), cli = role() === 'cli';
+  return `<a class="ocard st-${cli ? (fim ? 'done' : 'ok') : s.st} ${cli ? 'oc-cli-card' : ''} reveal" style="--i:${i}" href="#/obra/${o.id}">
+    <div class="oc-capa ${fts.length ? '' : 'vazia'}">${fts.length ? `<img src="${fts[0].src}" alt="" loading="lazy">` : `<span>${I.cam}Sem fotos ainda</span>`}
+      ${fts.length ? `<span class="oc-capa-n">${I.cam}${fts.length}</span>` : ''}
+      <div class="oc-capa-av"><span>${fim ? 'Obra concluída' : 'Avanço da obra'}</span><b>${s.avanco}%</b><i><u style="width:${Math.max(0, Math.min(100, s.avanco))}%"></u></i></div></div>
     <div class="oc-top">
       <div class="grow">
-        <div class="row" style="gap:8px;flex-wrap:wrap"><span class="cc">${esc(o.orcamento)}</span>${badge(s)}</div>
+        ${cli ? '' : `<div class="row" style="gap:8px;flex-wrap:wrap">${badge(s)}</div>`}
         <h3>${esc(o.nome)}</h3>
         <div class="oc-cli">${I.client}<span>${esc(o.cliente)}${o.local ? ' · ' + esc(o.local) : ''}</span></div>
       </div>
-      ${anelMini(s.avanco, fim)}
     </div>
     <div class="oc-met">
-      <div><span>Saldo</span><b class="${s.saldo < 0 ? 'neg' : ''}">${fmtN(s.saldo)} h</b><small>de ${fmtN(o.horasOrcadas)} h orçadas</small></div>
-      <div><span>Prazo</span><b class="${prazo[2]}">${prazo[0]}</b><small>${prazo[1]}</small></div>
+      ${cli ? `<div><span>Entrega</span><b>${fmtData(o.prazo)}</b><small>previsão</small></div>` : `<div><span>Saldo</span><b class="${s.saldo < 0 ? 'neg' : ''}">${fmtN(s.saldo)} h</b><small>de ${fmtN(o.horasOrcadas)} h orçadas</small></div>
+      <div><span>Prazo</span><b class="${prazo[2]}">${prazo[0]}</b><small>${prazo[1]}</small></div>`}
       <div><span>Último diário</span><b>${haDias(ultD)}</b><small>${plural(s.ds.length, 'diário', 'diários')}</small></div>
     </div>
-    <div class="oc-foot"><div class="avs" title="${plural(ids.length, 'pessoa', 'pessoas')} na equipe">${avs || '<span class="muted small">Sem equipe lançada</span>'}</div><span class="grow"></span><span class="oc-ver">Abrir obra ${I.chev}</span></div>
+    ${cli ? '' : `<div class="oc-foot"><div class="avs" title="${plural(ids.length, 'pessoa', 'pessoas')} na equipe">${avs || '<span class="muted small">Sem equipe lançada</span>'}</div><span class="grow"></span><span class="oc-ver">Abrir obra ${I.chev}</span></div>`}
   </a>`;
+}
+// Última obra aberta por esta pessoa (guardada no aparelho)
+function ultimaObra() {
+  let id = null; try { id = localStorage.getItem('diarioObra.ultObra.' + eu().id); } catch (e) {}
+  const o = id && db.obras.find(x => x.id === id);
+  return o && podeVer(o) ? o : null;
+}
+// Painel: lançar o diário de hoje e fotos, uma linha por obra (encarregado e gestor)
+function blocoLancar(obras) {
+  if (!obras.length) return '';
+  const H = hoje();
+  return `<div class="card lanc reveal" style="--i:1"><div class="card-h"><h3>Diário de hoje</h3><small style="text-transform:capitalize">${esc(diaSemana(H))}, ${fmtData(H)}</small></div>
+    <div class="lanc-grid">${obras.map(o => {
+      const d = db.diarios.find(x => x.obraId === o.id && x.data === H), ft = fotosObra(o)[0];
+      return `<div class="lanc-card">
+        <a class="lanc-capa ${ft ? '' : 'vazia'}" href="#/obra/${o.id}">${ft ? `<img src="${ft.src}" alt="" loading="lazy">` : I.cam}
+          ${d ? '<span class="pill ok">Lançado</span>' : '<span class="pill off">Pendente</span>'}
+          <div class="lanc-nome"><b>${esc(o.nome)}</b><small>${d ? `Lançado${d.autor ? ' por ' + esc(d.autor) : ''} · ${plural(d.fotos.length, 'foto', 'fotos')}` : 'Diário ainda não lançado hoje'}</small></div></a>
+        <div class="lanc-acts">
+          <button class="btn lanc-pri ${d ? 'sec2' : ''}" onclick="go('${d ? '#/diario/' + d.id + '/editar' : '#/novo-diario/' + o.id}')">${d ? I.edit + ' Editar diário' : I.plus + ' Lançar diário'}</button>
+          <label class="btn sec2">${I.cam} Tirar foto<input type="file" accept="image/*" capture="environment" hidden onchange="fotoRapida('${o.id}',this.files);this.value=''"></label>
+          <label class="btn sec2">${I.galeria} Galeria<input type="file" accept="image/*" multiple hidden onchange="fotoRapida('${o.id}',this.files);this.value=''"></label>
+        </div></div>`;
+    }).join('')}</div>
+    <small class="lanc-nota">Foto de uma obra já lançada entra direto no diário de hoje; se ainda não foi lançado, o diário abre com a foto.</small>
+  </div>`;
 }
 function liDiario(d, i, arr, naObra) {
   const o = db.obras.find(x => x.id === d.obraId) || {};
@@ -1165,9 +1289,9 @@ function liDiario(d, i, arr, naObra) {
   const mesN = new Date(d.data + 'T12:00').toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
   return `<a class="li" href="#/diario/${d.id}">
     <div class="day"><b>${dd}</b><span>${mesN}</span></div>
-    <div class="grow"><div class="t">${naObra ? `<span style="text-transform:capitalize">${esc(diaSemana(d.data))}</span>` : esc(o.orcamento + ' · ' + o.nome)}</div>
+    <div class="grow"><div class="t">${naObra ? `<span style="text-transform:capitalize">${esc(diaSemana(d.data))}</span>` : esc(o.nome)}</div>
       <div class="muted small">${plural(d.equipe.length, 'pessoa', 'pessoas')} · ${fmtH(horasDiario(d))}${d.fotos.length ? ' · ' + plural(d.fotos.length, 'foto', 'fotos') : ''}${d.ocorrencias.length ? ' · <span class="oc-n">' + plural(d.ocorrencias.length, 'ocorrência', 'ocorrências') + '</span>' : ''}</div></div>
-    ${I.chev}</a>`;
+    ${d.fotos.length ? `<img class="li-foto" src="${d.fotos[0]}" alt="" loading="lazy">` : ''}${I.chev}</a>`;
 }
 
 /* ---------- obras ---------- */
@@ -1181,52 +1305,90 @@ function telaObras() {
   const ativas = base.filter(o => o.status !== 'concluida').map(o => ({ o, s: stats(o) }));
   const atras = ativas.filter(x => x.s.st === 'bad').length;
   const hero = `<div class="hero"><div class="hero-in">
-      <div class="hero-txt">${role() === 'cli' ? `<span class="eyebrow">${esc(eu().nome)}</span>` : ''}<h2>Obras</h2>
-        <p>${plural(ativas.length, 'em andamento', 'em andamento')}${atras ? ` · <b class="neg">${plural(atras, 'atrasada', 'atrasadas')}</b>` : ''}</p></div>
+      <div class="hero-txt">${role() === 'cli' ? `<span class="eyebrow">${saudacao()}, ${esc(eu().nome)}</span>` : ''}<h2>${role() === 'cli' ? 'Suas obras' : 'Obras'}</h2>
+        <p>${plural(ativas.length, 'em andamento', 'em andamento')}${atras && role() !== 'cli' ? ` · <b class="neg">${plural(atras, 'atrasada', 'atrasadas')}</b>` : ''}</p></div>
       ${role() === 'admin' ? `<div class="hero-act oc-hero-act"><button class="btn" onclick="go('#/nova-obra')">${I.plus} Nova obra</button></div>` : ''}
     </div>
     </div>`;
   shell('Obras', role() === 'cli' ? eu().nome + ' · suas obras' : 'Carteira de obras', `
     <div class="toolbar oc-bar">
       <div class="seg">${[['andamento', 'Em andamento'], ['concluida', 'Concluídas'], ['todas', 'Todas']].map(([k, n]) => `<button class="${filtroObras === k ? 'on' : ''}" onclick="filtroObras='${k}';telaObras()">${n}<small>${cont(k)}</small></button>`).join('')}</div>
-      <div class="search">${I.search}<input class="in" placeholder="Buscar por nº, nome ou cliente" value="${esc(buscaObras)}" oninput="buscaObras=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{telaObras();const i=$('.search input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)"></div>
+      <div class="search">${I.search}<input class="in" placeholder="Buscar por nome ou cliente" value="${esc(buscaObras)}" oninput="buscaObras=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{telaObras();const i=$('.search input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)"></div>
     </div>
     <div class="oc-grid">${lista.map((o, i) => cardObra(o, stats(o), i)).join('') || `<div class="card empty" style="grid-column:1/-1">${I.obras}<br>Nenhuma obra encontrada${q ? ' para “' + esc(buscaObras) + '”' : ''}.</div>`}</div>
     ${role() === 'admin' ? `<button class="btn fab oc-fab" onclick="go('#/nova-obra')">${I.plus} Nova obra</button>` : ''}
   `, { aba: 'obras', hero });
 }
 
-let abaObra = 'diarios';
+function galeriaObra(o) {
+  const fotos = fotosObra(o), nGal = fotosTodas === o.id ? fotos.length : 9;
+  return `<div class="card gal-card reveal" style="--i:1;margin-bottom:16px"><div class="card-h"><h3>Fotos da obra</h3><small>${fotos.length ? plural(fotos.length, 'foto', 'fotos') + ' · última em ' + fmtData(fotos[0].d.data) : 'tiradas nos diários'}</small></div>
+      ${fotos.length ? `<div class="gal">${fotos.slice(0, nGal).map(f => `<figure onclick="verFoto(${f.i},false,'${f.d.id}')"><img src="${f.src}" alt="Foto de ${fmtData(f.d.data)}" loading="lazy"><figcaption>${fmtData(f.d.data)}</figcaption></figure>`).join('')}</div>
+        ${fotos.length > 9 ? `<button class="btn sm sec2" style="margin-top:12px" onclick="fotosTodas=fotosTodas==='${o.id}'?null:'${o.id}';telaObra('${o.id}')">${fotosTodas === o.id ? 'Mostrar menos' : 'Ver todas as ' + fotos.length + ' fotos'}</button>` : ''}`
+      : `<div class="empty" style="padding:22px 8px">${I.cam.replace('<svg', '<svg width="30" height="30" style="opacity:.45"')}<br>Nenhuma foto ainda. As fotos tiradas nos diários aparecem aqui.</div>`}
+    </div>`;
+}
+
+/* ---------- tela da obra para o cliente: só o que interessa, bem visual ---------- */
+function telaObraCliente(o) {
+  const s = stats(o), et = o.etapas || [], pcs = etapasAtuais(o, s.regs), fim = o.status === 'concluida';
+  const n = { nao: 0, and: 0, conc: 0 }; et.forEach(e => n[etSit(+pcs[e.id] || 0)]++);
+  const ultD = s.ds[0], atuais = et.filter(e => etSit(+pcs[e.id] || 0) === 'and');
+  const entrega = fim ? 'Obra entregue' : s.diasRest >= 0 ? (s.diasRest === 0 ? 'Entrega prevista para hoje' : `Faltam ${plural(s.diasRest, 'dia', 'dias')}`) : 'Em fase final';
+  const hero = `<div class="hero cli-hero"><div class="hero-in">
+      <div class="hero-txt"><span class="eyebrow">${saudacao()}, ${esc(eu().nome)}</span><h2>${esc(o.nome)}</h2>
+        <p>${o.local ? esc(o.local) + ' · ' : ''}${fmtData(o.inicio)} a ${fmtData(o.prazo)}</p></div>
+    </div></div>`;
+  const prog = `<div class="card cli-prog reveal">
+      <div class="cli-anel">${anel(s.avanco, 'var(--s2)', s.avanco + '%', fim ? 'Obra concluída' : 'da obra concluída', '')}</div>
+      <div class="cli-fatos">
+        <div><span>${I.check}</span><div><b>${et.length ? `${n.conc} de ${et.length} etapas concluídas` : s.avanco + '% concluído'}</b><small>${atuais.length ? 'Agora: ' + atuais.map(e => esc(e.nome)).join(', ') : fim ? 'Todas as etapas finalizadas' : 'Próximas etapas em breve'}</small></div></div>
+        <div><span>${I.cal || I.clock}</span><div><b>${entrega}</b><small>Previsão de entrega: ${fmtData(o.prazo)}</small></div></div>
+        <div><span>${I.cam}</span><div><b>${ultD ? 'Atualizada ' + haDias(ultD.data) : 'Sem atualizações ainda'}</b><small>${plural(fotosObra(o).length, 'foto', 'fotos')} da obra</small></div></div>
+      </div>
+      <div class="cli-barra"><u style="width:${Math.max(0, Math.min(100, s.avanco))}%"></u></div>
+    </div>`;
+  const etapas = et.length ? `<div class="card cli-etapas reveal"><div class="card-h"><h3>Etapas da obra</h3><small>${n.conc} concluídas · ${n.and} em andamento</small></div>
+      <ol class="cli-et">${et.map(e => { const k = etSit(+pcs[e.id] || 0); return `<li class="et-${k}"><i>${k === 'conc' ? I.check : ''}</i><div><b>${esc(e.nome)}</b><small>${ET_SIT[k][0]}</small></div></li>`; }).join('')}</ol></div>` : '';
+  const ds = s.ds.slice(0, 5);
+  const atual = `<div class="card cli-atual reveal"><div class="card-h"><h3>Últimas atualizações</h3><small>o que foi feito na obra</small></div>
+      ${ds.length ? ds.map(d => `<div class="cli-dia">
+        <div class="cli-data"><b>${d.data.slice(8)}</b><span>${new Date(d.data + 'T12:00').toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</span></div>
+        <div class="grow"><div class="cli-dsem">${esc(diaSemana(d.data))}</div><p>${esc((d.atividades || '').trim()).replace(/\n+/g, '<br>') || 'Trabalho realizado na obra.'}</p>
+          ${d.fotos.length ? `<div class="cli-fts">${d.fotos.slice(0, 4).map((f, i) => `<img src="${f}" alt="" loading="lazy" onclick="verFoto(${i},false,'${d.id}')">`).join('')}${d.fotos.length > 4 ? `<span>+${d.fotos.length - 4}</span>` : ''}</div>` : ''}</div></div>`).join('')
+        : '<div class="empty">Assim que a obra começar, as atualizações aparecem aqui.</div>'}</div>`;
+  shell(o.nome, 'Acompanhamento da obra', `
+    ${prog}
+    ${galeriaObra(o)}
+    <div class="grid2 cli-g">${etapas}${atual}</div>
+  `, { voltar: minhasObras().length === 1 ? null : '#/obras', aba: 'obras', hero });
+}
+
+let abaObra = 'diarios', fotosTodas = null;
 function telaObra(id) {
   const o = db.obras.find(x => x.id === id); if (!o) return go('#/obras');
+  try { localStorage.setItem('diarioObra.ultObra.' + eu().id, id); } catch (e) {}
+  if (role() === 'cli') return telaObraCliente(o);
   const s = stats(o), adm = role() === 'admin';
   const porPessoa = {};
   s.ds.forEach(d => d.equipe.forEach(e => { porPessoa[e.funcId] = (porPessoa[e.funcId] || 0) + horasPessoa(e); }));
   const pessoas = Object.entries(porPessoa).sort((a, b) => b[1] - a[1]);
   const ocs = {}; s.ds.forEach(d => d.ocorrencias.forEach(x => { ocs[x] = (ocs[x] || 0) + 1; }));
   const podeLancar = role() !== 'cli' && o.status !== 'concluida';
-  // curva de andamento: tudo em % (uma régua só)
-  const asc = [...s.ds].sort((a, b) => a.data.localeCompare(b.data));
-  let acH = 0; const ptsH = [], ptsA = [];
-  if (asc.length && asc[0].data > o.inicio) ptsH.push([o.inicio, 0]);
-  asc.forEach(d => { acH += horasDiario(d); ptsH.push([d.data, o.horasOrcadas ? Math.round(100 * acH / o.horasOrcadas) : 0]); });
-  const avPorData = {}; s.regs.forEach(r => { avPorData[r.data] = r.avanco; });
-  const datasAv = Object.keys(avPorData).sort();
-  if (datasAv.length && datasAv[0] > o.inicio) ptsA.push([o.inicio, 0]);
-  datasAv.forEach(d => ptsA.push([d, avPorData[d]]));
-  if (ptsA.length) ptsA[ptsA.length - 1][1] = s.avanco;
+  const galeria = galeriaObra(o);
   const et = o.etapas || [], pcs = etapasAtuais(o, s.regs);
-  const histAv = s.regs.filter(r => r.origem === 'ajuste' || r.manual).slice(-4).reverse();
-  const H = hoje();
+  const histAv = s.regs.filter(r => r.origem === 'ajuste' || r.manual).slice(-2).reverse();
   const prazoTxt = o.status === 'concluida' ? 'obra concluída' : s.diasRest >= 0 ? plural(s.diasRest, 'dia restante', 'dias restantes') : `vencido há ${plural(-s.diasRest, 'dia', 'dias')}`;
 
   const hero = `<div class="hero"><div class="hero-in">
-      <div class="hero-txt"><div class="row wrap"><span class="cc">CC ${esc(o.orcamento)}</span>${badge(s)}</div>
+      <div class="hero-txt"><div class="row wrap">${badge(s)}</div>
         <h2>${esc(o.nome)}</h2><p>${esc(o.cliente)}${o.local ? ' · ' + esc(o.local) : ''} · ${fmtData(o.inicio)} a ${fmtData(o.prazo)}</p></div>
       <div class="hero-act">${adm ? `<button class="btn glass" onclick="go('#/obra/${o.id}/editar')">${I.edit} Editar</button>` : ''}${podeLancar ? `<button class="btn" onclick="go('#/novo-diario/${o.id}')">${I.plus} Novo diário</button>` : ''}</div>
     </div></div>`;
 
-  shell(o.orcamento + ' · ' + o.nome, o.cliente, `
+
+  shell(o.nome, o.cliente, `
+    ${role() === 'cli' ? galeria : ''}
     <div class="grid2">
       <div class="card reveal"><div class="aneis">
         ${anel(s.avanco, 'var(--s2)', s.avanco + '%', 'Avanço físico', s.at.modo === 'etapas' ? 'calculado por etapas' : s.at.modo === 'manual' ? 'ajuste manual' : 'informado no diário')}
@@ -1243,21 +1405,13 @@ function telaObra(id) {
         </div>
       </div>
     </div>
-    <div class="card reveal" style="--i:2;margin-top:16px"><div class="card-h"><h3>Curva de andamento</h3>
-      <div class="legenda"><span><i style="background:var(--s2)"></i>Avanço físico</span><span><i style="background:var(--s1)"></i>Horas consumidas</span><span><i class="tracej"></i>Planejado (prazo)</span></div></div>
-      ${grafico(linhas([
-        { nome: 'Planejado', cor: 'var(--ref)', plano: true, pts: [[o.inicio, 0], [o.prazo, 100]] },
-        { nome: 'Avanço físico', cor: 'var(--s2)', pts: ptsA },
-        { nome: 'Horas consumidas', cor: 'var(--s1)', pts: ptsH }
-      ], { ymax: 100, suf: '%', hoje: o.status !== 'concluida' && H <= o.prazo ? H : null }), 270, 'Curva de andamento da obra')}
-      <p class="nota">${I.check.replace('<svg', '<svg width="16" height="16"')}<span>Tudo em % do total: avanço físico da obra, horas consumidas do orçamento e o planejado pelo prazo. Toque no gráfico para ver cada dia.</span></p>
-    </div>
-    <div class="card reveal" style="--i:3;margin-top:16px"><div class="card-h"><h3>Etapas da obra</h3>${podeAvanco(o) ? `<div class="row" style="gap:8px"><button class="btn sm sec2" onclick="editarEtapas('${o.id}')">${I.edit} Etapas</button><button class="btn sm" onclick="atualizarAvanco('${o.id}')">Atualizar avanço</button></div>` : ''}</div>
-      ${et.length ? barrasH(et.map(e => ({ rot: e.nome, sub: `peso ${pesoPct(o, e)}% · vale ${Math.round(pesoPct(o, e) * (pcs[e.id] || 0) / 100)} p.p. do total`, v: pcs[e.id] || 0, cor: 'var(--s2)' })), { max: 100, fmt: v => v + '%' })
+    <div style="margin-top:16px">${role() === 'cli' ? '' : galeria}</div>
+    <div class="card reveal" style="--i:3"><div class="card-h"><h3>Etapas da obra</h3>${podeAvanco(o) ? `<div class="row" style="gap:8px"><button class="btn sm sec2" onclick="editarEtapas('${o.id}')">${I.edit} Etapas</button><button class="btn sm" onclick="atualizarAvanco('${o.id}')">Atualizar avanço</button></div>` : ''}</div>
+      ${et.length ? `<p class="muted small" style="margin:-6px 0 8px">${resumoEtapas(et, pcs)}</p><div class="et-lista">${et.map(e => `<div class="et-li"><div class="grow"><b>${esc(e.nome)}</b></div>${pillEt(pcs[e.id])}</div>`).join('')}</div>`
         : `<div class="empty" style="padding:16px 8px">Nenhuma etapa cadastrada: o avanço é informado direto no diário.${podeAvanco(o) ? `<br><button class="btn sm" style="margin-top:12px" onclick="editarEtapas('${o.id}')">${I.plus} Cadastrar etapas</button>` : ''}</div>`}
       ${s.at.modo === 'manual' ? `<div class="alert warn" style="margin:14px 0 0">${I.alert}<span>Avanço ajustado manualmente para <b>${s.avanco}%</b> em ${fmtData(s.at.ult.data)}${s.at.ult.autor ? ' por ' + esc(s.at.ult.autor) : ''}: ${esc(s.at.ult.motivo)}</span></div>` : ''}
       ${histAv.length ? `<div class="hist"><b>Últimas atualizações</b>${histAv.map(r => `<div class="hist-i"><span>${fmtData(r.data)}</span><span class="grow">${esc(r.motivo || 'Atualização')}${r.autor ? ' · ' + esc(r.autor) : ''}${r.manual ? ' <span class="pill off">manual</span>' : ''}</span><b>${r.avanco}%</b></div>`).join('')}</div>` : ''}
-      ${et.length ? `<p class="nota">${I.check.replace('<svg', '<svg width="16" height="16"')}<span>Avanço da obra = soma de peso × % feito de cada etapa. O encarregado atualiza as etapas no diário; quando houver alteração (escopo, medição do cliente), use <b>Atualizar avanço</b>.</span></p>` : ''}
+      ${et.length ? `<p class="nota">${I.check.replace('<svg', '<svg width="16" height="16"')}<span>Todas as etapas valem o mesmo: concluída conta inteira e em andamento conta metade. O encarregado atualiza as etapas no diário; quando houver alteração (escopo, medição do cliente), use <b>Atualizar avanço</b>.</span></p>` : ''}
     </div>
     <div class="tabs" style="margin-top:18px">${[['diarios', 'Diários (' + s.ds.length + ')'], ['equipe', 'Horas por pessoa'], ['ocorr', 'Ocorrências']].map(([k, n]) => `<button class="${abaObra === k ? 'on' : ''}" onclick="abaObra='${k}';telaObra('${o.id}')">${n}</button>`).join('')}</div>
     ${abaObra === 'diarios' ? `<div class="list">${s.ds.map((d, i, a) => liDiario(d, i, a, true)).join('') || '<div class="empty">Nenhum diário lançado.</div>'}</div>` : ''}
@@ -1272,7 +1426,7 @@ function formObra(id) {
   const clientes = db.usuarios.filter(u => u.perfil === 'cli').sort((a, b) => a.nome.localeCompare(b.nome));
   const encs = db.usuarios.filter(u => u.perfil === 'enc' && u.ativo).sort((a, b) => a.nome.localeCompare(b.nome));
   const novoCli = !id && !clientes.length;
-  shell(id ? 'Editar obra' : 'Nova obra', id ? o.orcamento : 'Cadastro de centro de custo', `
+  shell(id ? 'Editar obra' : 'Nova obra', id ? o.nome : 'Cadastro de centro de custo', `
     <form class="card" onsubmit="salvarObra(event,'${id || ''}')">
       <div class="two">
         <label class="f"><span>Nº do orçamento</span><input class="in" name="orcamento" required value="${esc(o.orcamento)}" placeholder="2026-140"></label>
@@ -1361,7 +1515,7 @@ function formDiario(obraId, diarioId) {
   }
   const o = db.obras.find(x => x.id === obraId); if (!o) return go('#/obras');
   draft._busca = '';
-  shell(diarioId ? 'Editar diário' : 'Novo diário', o.orcamento + ' · ' + o.nome, `
+  shell(diarioId ? 'Editar diário' : 'Novo diário', o.nome, `
     <div class="card">
       <label class="f"><span>Data</span><input class="in" type="date" value="${draft.data}" max="${hoje()}" onchange="draft.data=this.value"></label>
       <span style="font-size:13px;font-weight:600">Clima — manhã</span>
@@ -1393,7 +1547,8 @@ function formDiario(obraId, diarioId) {
 
     <div class="sec">Fotos</div>
     <div class="card"><div class="fotos" id="fotos"></div>
-      <input type="file" id="inFoto" accept="image/*" multiple hidden onchange="addFotos(this.files);this.value=''"></div>
+      <input type="file" id="inFoto" accept="image/*" capture="environment" hidden onchange="addFotos(this.files);this.value=''">
+      <input type="file" id="inGal" accept="image/*" multiple hidden onchange="addFotos(this.files);this.value=''"></div>
 
     <div class="sec">Ocorrências / impedimentos</div>
     <div class="card">
@@ -1434,7 +1589,18 @@ function aplicarTodos() { draft.equipe.forEach(e => { e.entrada = $('#todosE').v
 function togOc(el, c) { const i = draft.ocorrencias.indexOf(c); i >= 0 ? draft.ocorrencias.splice(i, 1) : draft.ocorrencias.push(c); el.classList.toggle('on'); }
 function desenharFotos() {
   $('#fotos').innerHTML = draft.fotos.map((f, i) => `<div><img src="${f}" onclick="verFoto(${i},true)" alt=""><button onclick="draft.fotos.splice(${i},1);desenharFotos()" aria-label="Remover">×</button></div>`).join('')
-    + `<label class="addfoto" for="inFoto"><span>${I.cam}Adicionar foto</span></label>`;
+    + `<label class="addfoto" for="inFoto"><span>${I.cam}Tirar foto</span></label><label class="addfoto" for="inGal"><span>${I.galeria}Da galeria</span></label>`;
+  const pend = window._fotosPend; window._fotosPend = null;
+  if (pend && pend.obraId === draft.obraId && !draft.id) addFotos(pend.files).then(() => toast('Foto(s) no diário. Complete e salve.'));
+}
+// Foto tirada pela tela da obra: entra no diário de hoje (ou abre um novo diário já com ela)
+async function fotoRapida(obraId, files) {
+  files = [...files]; if (!files.length) return;
+  const d = db.diarios.find(x => x.obraId === obraId && x.data === hoje());
+  if (!d) { window._fotosPend = { obraId, files }; draft = null; return go('#/novo-diario/' + obraId); }
+  toast('Enviando foto…');
+  let n = 0; for (const f of files) { try { d.fotos.push(await comprimir(f)); n++; } catch (e) { toast('Não foi possível ler a imagem'); } }
+  if (n && salvar()) { toast(plural(n, 'foto adicionada', 'fotos adicionadas') + ' ao diário de hoje'); render(); }
 }
 function comprimir(file) {
   return new Promise((res, rej) => {
@@ -1475,10 +1641,10 @@ function telaDiario(id) {
   const d = db.diarios.find(x => x.id === id); if (!d) return go('#/');
   const o = db.obras.find(x => x.id === d.obraId) || {};
   const tot = horasDiario(d);
-  shell('Diário de ' + fmtData(d.data), o.orcamento + ' · ' + o.nome, `
-    <div class="print-only print-head"><img src="marca/maxserv-logo.svg" alt="MaxServ"><div><b>DIÁRIO DE OBRA</b><span>${fmtData(d.data)} · CC ${esc(o.orcamento)}</span></div></div>
+  shell('Diário de ' + fmtData(d.data), o.nome, `
+    <div class="print-only print-head"><img src="marca/maxserv-logo.svg" alt="MaxServ"><div><b>DIÁRIO DE OBRA</b><span>${fmtData(d.data)} · ${esc(o.nome)}</span></div></div>
     <div class="card">
-      <div class="row" style="margin-bottom:8px"><span class="cc">CC ${esc(o.orcamento)}</span><span class="grow"></span><span class="muted small" style="text-transform:capitalize">${esc(diaSemana(d.data))}</span></div>
+      <div class="row" style="margin-bottom:8px"><span class="grow"></span><span class="muted small" style="text-transform:capitalize">${esc(diaSemana(d.data))}</span></div>
       <dl class="kv">
         <dt>Obra</dt><dd>${esc(o.nome)}</dd>
         <dt>Cliente</dt><dd>${esc(o.cliente)}</dd>
@@ -1489,7 +1655,7 @@ function telaDiario(id) {
         <dt>Lançado por</dt><dd>${esc(d.autor || '')}</dd>
       </dl>
     </div>
-    ${d.etapas && (o.etapas || []).length ? `<div class="sec">Avanço por etapa</div><div class="card">${barrasH((o.etapas || []).filter(e => e.id in d.etapas).map(e => ({ rot: e.nome, sub: 'peso ' + pesoPct(o, e) + '%', v: +d.etapas[e.id] || 0, cor: 'var(--s2)' })), { max: 100, fmt: v => v + '%' })}</div>` : ''}
+    ${d.etapas && (o.etapas || []).length ? `<div class="sec">Etapas neste dia</div><div class="card"><div class="et-lista">${(o.etapas || []).filter(e => e.id in d.etapas).map(e => `<div class="et-li"><div class="grow"><b>${esc(e.nome)}</b></div>${pillEt(d.etapas[e.id])}</div>`).join('')}</div></div>` : ''}
     <div class="sec">Serviços executados</div>
     <div class="card pre">${esc(d.atividades)}</div>
     <div class="sec">Equipe (${d.equipe.length})</div>
@@ -1529,7 +1695,7 @@ function fichaFunc(fid, proprio) {
   const nDiasMes = new Date(y, m, 0).getDate();
   const serieDias = Array.from({ length: nDiasMes }, (_, i) => {
     const d = mesFunc + '-' + String(i + 1).padStart(2, '0'), h = porDia[d] || 0, ex = Math.max(0, h - J);
-    const ds = dias.filter(x => x.d.data === d).map(x => x.o.orcamento).join(', ');
+    const ds = dias.filter(x => x.d.data === d).map(x => x.o.nome).join(', ');
     return { rot: String(i + 1), v: h - ex, v2: ex, tip: h ? `${fmtData(d)}${ds ? ' · CC ' + ds : ''}|var(--s1)~Jornada: ${fmtH(h - ex)}${ex ? `|var(--s3)~Além da jornada: ${fmtH(ex)}` : ''}` : `${fmtData(d)}|Sem apontamento` };
   });
   // últimos 6 meses
@@ -1563,14 +1729,14 @@ function fichaFunc(fid, proprio) {
       <div class="card reveal" style="--i:3"><div class="card-h"><h3>Últimos 6 meses</h3><small>horas apontadas</small></div>
         ${grafico(colunas(serieMeses, { rotulos: 'todos', fmt: h => fmtN(h) }), 200, 'Horas nos últimos 6 meses')}</div>
       <div class="card reveal" style="--i:4"><div class="card-h"><h3>Horas por obra</h3><small>${nomeMesAno(mesFunc)}</small></div>
-        ${barrasH(Object.values(porObra).sort((a, b) => b.h - a.h).map(x => ({ rot: 'CC ' + x.o.orcamento, sub: x.o.nome + ' · ' + plural(x.n, 'dia', 'dias'), v: x.h, href: proprio ? null : '#/obra/' + x.o.id })), { fmt: h => fmtN(h) + ' h', vazio: 'Nenhuma hora neste mês.' })}</div>
+        ${barrasH(Object.values(porObra).sort((a, b) => b.h - a.h).map(x => ({ rot: x.o.nome, sub: plural(x.n, 'dia', 'dias'), v: x.h, href: proprio ? null : '#/obra/' + x.o.id })), { fmt: h => fmtN(h) + ' h', vazio: 'Nenhuma hora neste mês.' })}</div>
     </div>
     ${ultimo ? `<div class="alert ok" style="margin-top:16px">${I.check}<span>Último apontamento: <b>${fmtData(ultimo.data)}</b> em ${esc((obraDe(ultimo) || {}).nome || '')}.</span></div>` : ''}
     <div class="card flush reveal" style="--i:5;margin-top:16px"><div class="card-h"><h3>Dia a dia</h3><small>${plural(dias.length, 'registro', 'registros')}</small></div>
       <div class="list flat">${dias.map(({ d, e, o }) => {
         const ms = new Date(d.data + 'T12:00').toLocaleDateString('pt-BR', { month: 'short' }).replace('.', ''), h = horasPessoa(e);
         return `<a class="li" href="#/diario/${d.id}"><div class="day"><b>${d.data.slice(8)}</b><span>${ms}</span></div>
-          <div class="grow"><div class="t small">${esc(o.orcamento + ' · ' + o.nome)}</div><div class="muted small">${e.entrada}–${e.saida}${+e.intervalo ? ' · intervalo ' + (e.intervalo / 60).toLocaleString('pt-BR') + ' h' : ''}</div></div>
+          <div class="grow"><div class="t small">${esc(o.nome)}</div><div class="muted small">${e.entrada}–${e.saida}${+e.intervalo ? ' · intervalo ' + (e.intervalo / 60).toLocaleString('pt-BR') + ' h' : ''}</div></div>
           <b style="${h > J ? 'color:var(--s3)' : ''}">${fmtH(h)}</b>${I.chev}</a>`; }).join('') || '<div class="empty">Sem registros neste mês.</div>'}</div></div>
     ${proprio ? '<p class="muted small">As horas são lançadas pelo encarregado no diário de obra. Se algo estiver errado, fale com ele ou com o gestor.</p>' : ''}
   `, { voltar: proprio ? null : '#/equipe', aba: proprio ? 'horas' : 'equipe', hero });
@@ -1607,7 +1773,7 @@ function telaEquipe() {
         <div class="row"><div class="av">${iniciais(f.nome)}</div><div class="grow"><div class="t">${esc(f.nome)}</div><div class="muted small">${esc(f.cargo)}</div></div>${campo.has(f.id) ? '<span class="pill ok">Em campo</span>' : ''}</div>
         <div class="pc-h"><b>${fmtN(h)} h</b><span>no mês</span></div>
         <div class="mini"><i style="--w:${100 * h / maxH}%"></i></div>
-        <div class="pc-f"><span>${uo ? 'Última obra: <b style="color:var(--ink2)">' + esc(uo.orcamento) + '</b> em ' + fmtData(ud.data) : 'Sem apontamentos'}</span><span>${acc ? '✓ acesso' : 'sem acesso'}</span></div>
+        <div class="pc-f"><span>${uo ? 'Última obra: <b style="color:var(--ink2)">' + esc(uo.nome) + '</b> em ' + fmtData(ud.data) : 'Sem apontamentos'}</span><span>${acc ? '✓ acesso' : 'sem acesso'}</span></div>
       </a>`; }).join('') || '<div class="card empty">Nenhum funcionário encontrado.</div>'}</div>
   `, { aba: 'equipe' });
 }
@@ -1677,10 +1843,10 @@ function formUsuario(id, perfil, funcId) {
       </div>
       ${P === 'enc' ? `<label class="f" style="margin-bottom:6px"><span>Obras liberadas</span></label>
         <label class="row small" style="margin-bottom:8px;cursor:pointer"><input type="checkbox" name="todas" ${todas ? 'checked' : ''} ${ck} onchange="document.getElementById('obrasEnc').style.display=this.checked?'none':''"> <span><b>Todas as obras</b> (inclusive as novas)</span></label>
-        <div class="list" id="obrasEnc" style="box-shadow:none;border:1px solid var(--line);${todas ? 'display:none' : ''}">${db.obras.slice().sort((a, b) => b.orcamento.localeCompare(a.orcamento)).map(o => `<label class="li" style="cursor:pointer"><span class="cc">${esc(o.orcamento)}</span><span class="grow small">${esc(o.nome)}${o.status === 'concluida' ? ' <span class="muted">(concluída)</span>' : ''}</span>
+        <div class="list" id="obrasEnc" style="box-shadow:none;border:1px solid var(--line);${todas ? 'display:none' : ''}">${db.obras.slice().sort((a, b) => b.orcamento.localeCompare(a.orcamento)).map(o => `<label class="li" style="cursor:pointer"><span class="grow small">${esc(o.nome)}${o.status === 'concluida' ? ' <span class="muted">(concluída)</span>' : ''}</span>
           <input type="checkbox" name="obra" value="${o.id}" ${!todas && u.obras.includes(o.id) ? 'checked' : ''} ${ck}></label>`).join('') || '<div class="empty">Nenhuma obra cadastrada.</div>'}</div>` : ''}
       ${P === 'cli' ? `<label class="f" style="margin-bottom:6px"><span>Obras deste cliente</span></label>
-        <div class="list" style="box-shadow:none;border:1px solid var(--line)">${obrasCli.map(o => `<div class="li"><span class="cc">${esc(o.orcamento)}</span><span class="grow small">${esc(o.nome)}</span></div>`).join('') || '<div class="empty small">Nenhuma ainda. Vincule no cadastro da obra (campo Cliente).</div>'}</div>` : ''}
+        <div class="list" style="box-shadow:none;border:1px solid var(--line)">${obrasCli.map(o => `<div class="li"><span class="grow small">${esc(o.nome)}</span></div>`).join('') || '<div class="empty small">Nenhuma ainda. Vincule no cadastro da obra (campo Cliente).</div>'}</div>` : ''}
       <label class="row" style="margin:14px 0;cursor:pointer"><input type="checkbox" name="ativo" ${u.ativo ? 'checked' : ''} ${ck}> <span>Acesso liberado <span class="muted small">(desmarque para bloquear)</span></span></label>
       <button class="btn block">Salvar acesso</button>
       ${id ? `<button type="button" class="btn sec2 block" style="margin-top:10px" onclick="enviarAcesso('${id}')">${I.share} Enviar usuário e senha</button>
@@ -1731,6 +1897,8 @@ function telaAjustes() {
   shell('Ajustes', u.nome + ' · ' + ROLES[u.perfil], `
     <div class="card row"><div class="av">${iniciais(u.nome)}</div><div class="grow"><div style="font-weight:600">${esc(u.nome)}</div><div class="muted small">Usuário: <b>${esc(u.login)}</b> · ${ROLES[u.perfil]}</div></div>
       <button class="btn sm sec2" onclick="trocarSenha()">Trocar senha</button></div>
+    <div class="card row"><div class="grow"><div style="font-weight:600">Tutorial do app</div><div class="muted small">Passo a passo mostrando como usar o Diário de Obra.</div></div>
+      <button class="btn sm" onclick="iniciarTutorial()">Ver tutorial do app</button></div>
     <div class="sec">Aparência</div>
     <div class="card"><div class="tema-op">${[['claro', 'Claro', 'cl'], ['escuro', 'Escuro', 'es'], ['auto', 'Automático', 'au']].map(([k, n, c]) => `<button class="${temaAtual() === k ? 'on' : ''}" onclick="definirTema('${k}');telaAjustes()"><div class="prev ${c}"><i></i></div>${n}</button>`).join('')}</div>
       <p class="muted small" style="margin:12px 0 0">Automático segue o modo claro ou escuro do celular/computador. Vale só para este aparelho.</p></div>
@@ -1810,5 +1978,6 @@ if (!localStorage.getItem(DB_KEY)) salvar();
 render();
 </script>
 <script src="sync.js"></script>
+<script src="tutorial.js"></script>
 </body>
 </html>
