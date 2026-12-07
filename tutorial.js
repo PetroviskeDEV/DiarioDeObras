@@ -1,6 +1,6 @@
 /* =========================================================
    Tutorial interativo de primeiro acesso
-   - Aparece sozinho no primeiro login de cada conta (fica marcado no usuário: tutorialVisto).
+   - Aparece só no primeiro acesso de cada conta (marcado no usuário, salvo no servidor: primeiroAcesso / tutorialVisto).
    - Destaca o elemento real da tela; em alguns passos a pessoa toca no destaque para seguir.
    - Passos diferentes para gestor, encarregado, funcionário e cliente.
    - Pode ser visto de novo em Ajustes → "Ver tutorial do app".
@@ -84,7 +84,9 @@
     const u = eu(); if (!u || u.tutorialVisto || T) return;
     for (let t = 0; t < 6000 && document.getElementById('abertura'); t += 200) await espera(200); // espera a abertura terminar
     await espera(400);
-    if (eu() && !eu().tutorialVisto && !T) iniciarTutorial();
+    const v = eu(); if (!v || v.tutorialVisto || T) return;
+    v.tutorialVisto = new Date().toISOString(); salvar(); // marca já no início: não repete nem se o app for fechado no meio
+    iniciarTutorial();
   };
 
   async function mostrar(dir = 1) {
@@ -113,6 +115,7 @@
 
   function posicionar() {
     if (!raiz || !T) return;
+    if (!raiz || !document.contains(raiz) || !raiz.querySelector('.tut-luz')) return;
     const el = ultimoAlvo && document.contains(ultimoAlvo) ? ultimoAlvo : null;
     const luz = raiz.querySelector('.tut-luz'), card = raiz.querySelector('.tut-card'), [b1, b2, b3, b4, tampa] = raiz.querySelectorAll('.tut-b');
     const W = innerWidth, H = innerHeight, m = 8;

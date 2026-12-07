@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Diário de Obra · MaxServ</title>
 <meta name="theme-color" content="#1c1c1e">
 <script>
@@ -533,7 +533,7 @@ a.li:hover,label.li:hover{background:var(--hover)}
 .et-cab{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
 .et-row{margin-bottom:8px}
 .et-row .in{padding:9px 10px;min-height:42px}
-.sheet-lg{max-width:580px;max-height:92vh;overflow:auto}
+.sheet-lg{max-width:580px;max-height:min(92vh,calc(100dvh - 16px));overflow:auto}
 .hist{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
 .hist>b{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
 .hist-i{display:flex;gap:12px;padding:6px 0;align-items:baseline}
@@ -666,6 +666,30 @@ details summary::-webkit-details-marker{display:none}
 details summary::before{content:"▸ ";color:var(--muted)}
 details[open] summary::before{content:"▾ "}
 /* folha de baixo (guia de instalação e formulários rápidos) */
+.dlg-bg{z-index:80}
+.dlg h3{margin:4px 0 8px}
+.dlg-msg{margin:0 0 18px;color:var(--ink2);font-size:14.5px;line-height:1.5}
+.dlg-bt{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+.dlg-bt .btn{flex:1 1 0}
+@media (min-width:960px){.dlg-bt .btn{flex:0 0 auto;min-width:120px}}
+.cargos .cg-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ico-x{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:15px;cursor:pointer}
+.cg-add{display:flex;gap:8px;position:sticky;top:-10px;background:var(--card);padding:6px 0 10px;z-index:1}
+.cg-add .in{flex:1;min-width:0;margin:0}
+.cg-add .btn{flex:none;white-space:nowrap}
+.cg-cont{margin:2px 2px 8px}
+.cg-lista{display:grid;gap:8px}
+.cg-li{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.cg-li .t{font-weight:600}
+.cg-ini{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;background:rgba(214,40,40,.1);color:#d62828}
+.cg-del{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.cg-del svg{width:18px;height:18px}
+.cg-del:hover,.cg-del:active{color:#d62828;border-color:rgba(214,40,40,.4);background:rgba(214,40,40,.06)}
+@media (max-width:340px){.cg-add .btn span{display:none}}
+/* campos de texto: sempre tocáveis e com teclado; folhas cabem acima do teclado */
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media (max-width:760px){input.in,textarea.in,select.in{font-size:16px}}
 .sheet-bg{position:fixed;inset:0;background:rgba(8,10,14,.5);z-index:70;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
 .sheet{background:var(--card);width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease-out}
 .sheet .grab{width:38px;height:5px;border-radius:3px;background:var(--line2);margin:0 auto 14px}
@@ -794,6 +818,7 @@ const I = {
   team: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/></svg>',
   cfg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   plus: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
   chev: '<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',
   galeria: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>',
   cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
@@ -816,7 +841,7 @@ let db = carregar();
 function carregar() { try { const d = JSON.parse(localStorage.getItem(DB_KEY)); if (d && d.obras) return d; } catch (e) {} return exemplo(); }
 function salvar() {
   try { localStorage.setItem(DB_KEY, JSON.stringify(db)); if (typeof aoSalvar === 'function') aoSalvar(); return true; }
-  catch (e) { alert('Memória do aparelho cheia. Exporte um backup e remova fotos antigas.'); return false; }
+  catch (e) { avisar('Memória do aparelho cheia. Exporte um backup e remova fotos antigas.', 'Sem espaço'); return false; }
 }
 function exemplo() {
   let s = 11; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
@@ -993,6 +1018,35 @@ function avRecalc(el) {
 }
 window.avDraft = v => { if (draft) Object.assign(draft, { avanco: v.avanco, etapas: v.etapas, avancoManual: v.manual, motivoAvanco: v.manual ? v.motivo : '' }); };
 
+// Janelas do próprio app (no lugar de alert/confirm/prompt do navegador, que ficam feios no celular e no Windows)
+function dialogo(html, foco) {
+  return new Promise(res => {
+    const bg = document.createElement('div'); bg.className = 'sheet-bg dlg-bg';
+    bg.innerHTML = `<div class="sheet dlg"><div class="grab"></div>${html}</div>`;
+    const fim = v => { bg.remove(); document.removeEventListener('keydown', tecla, true); res(v); };
+    const tecla = e => { if (e.key === 'Escape') { e.stopPropagation(); fim(null); } };
+    bg.addEventListener('click', e => { if (e.target === bg) return fim(null); const b = e.target.closest('[data-r]'); if (b) fim(b.dataset.r === '1' ? (bg.querySelector('.dlg-in') ? bg.querySelector('.dlg-in').value : true) : null); });
+    bg.querySelector('form') && bg.querySelector('form').addEventListener('submit', e => { e.preventDefault(); fim(bg.querySelector('.dlg-in').value); });
+    document.addEventListener('keydown', tecla, true);
+    document.body.appendChild(bg);
+    setTimeout(() => (bg.querySelector(foco || '[data-r="1"]') || {}).focus?.(), 60);
+  });
+}
+const txtDlg = m => esc(m).replace(/\n/g, '<br>');
+// Pergunta sim/não. Retorna true se confirmou.
+async function perguntar(msg, o = {}) {
+  return !!(await dialogo(`<h3>${esc(o.titulo || 'Confirmar')}</h3><p class="dlg-msg">${txtDlg(msg)}</p>
+    <div class="dlg-bt"><button class="btn sec2" data-r="0">Cancelar</button><button class="btn ${o.perigo ? 'danger' : ''}" data-r="1">${esc(o.ok || 'Confirmar')}</button></div>`));
+}
+// Aviso com um botão só.
+function avisar(msg, titulo) {
+  return dialogo(`<h3>${esc(titulo || 'Aviso')}</h3><p class="dlg-msg">${txtDlg(msg)}</p><div class="dlg-bt"><button class="btn" data-r="1">Entendi</button></div>`);
+}
+// Mostra um texto para copiar (quando o aparelho não deixa copiar sozinho).
+function mostrarTexto(titulo, txt) {
+  return dialogo(`<h3>${esc(titulo)}</h3><textarea class="in dlg-in" readonly style="min-height:160px">${esc(txt)}</textarea>
+    <div class="dlg-bt"><button class="btn" data-r="1">Fechar</button></div>`, '.dlg-in');
+}
 // Folha "Atualizar avanço" (fora do diário: alteração de escopo, medição etc.)
 function abrirFolha(html) {
   document.querySelector('.sheet-bg')?.remove();
@@ -1138,6 +1192,32 @@ function shell(titulo, sub, corpo, { voltar, aba, extra = '', hero = '' } = {}) 
   desenharGraficos();
 }
 
+/* no celular, o campo tocado sobe para não ficar escondido atrás do teclado */
+document.addEventListener('focusin', e => {
+  const el = e.target; if (!el.matches || !el.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select') || el.closest('.search')) return;
+  if (!matchMedia('(pointer:coarse)').matches) return;
+  setTimeout(() => { if (document.activeElement === el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 320);
+});
+/* refaz a tela da busca sem tirar o campo do lugar: o teclado do celular continua aberto enquanto digita */
+function refiltrar(fn) {
+  const vivo = document.activeElement, box = vivo && vivo.closest && vivo.closest('.search'), real = $('#app');
+  if (!box || !real.contains(box)) return fn();
+  const tmp = document.createElement('div'); tmp.style.display = 'none';
+  real.id = 'app-vivo'; tmp.id = 'app'; document.body.appendChild(tmp);
+  try { fn(); } finally { tmp.remove(); tmp.id = ''; real.id = 'app'; }
+  const troca = (v, n, top) => {
+    if (v === box) return true;
+    const vk = [...v.childNodes], nk = [...n.childNodes], i = vk.findIndex(k => k.contains(box));
+    if (i < 0 || vk.length !== nk.length || vk[i].nodeName !== nk[i].nodeName) return false;
+    if (!top) { [...v.attributes].forEach(a => { if (!n.hasAttribute(a.name)) v.removeAttribute(a.name); }); [...n.attributes].forEach(a => v.setAttribute(a.name, a.value)); }
+    if (!troca(vk[i], nk[i])) return false;
+    vk.forEach((k, j) => { if (j !== i) k.replaceWith(nk[j]); });
+    return true;
+  };
+  if (!troca(real, tmp, true)) { real.replaceChildren(...tmp.childNodes); const i = $('.search input'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+  if (typeof pintarSync === 'function') pintarSync();
+}
+
 /* ---------- login (cada pessoa com usuário e senha próprios) ---------- */
 function telaLogin() {
   const demo = db.demo ? ['admin', 'enc', 'func', 'cli'].map(p => `<b>${ROLES_PL[p]}:</b> ` + db.usuarios.filter(u => u.perfil === p && u.ativo).slice(0, 3).map(u => `${esc(u.login)} / ${esc(u.senha)}`).join(' · ')).join('<br>') : '';
@@ -1173,10 +1253,15 @@ function entrar(e) {
   const u = db.usuarios.find(u => u.login === login && u.senha === senha);
   if (!u) return toast('Usuário ou senha incorretos');
   if (!u.ativo) return toast('Acesso bloqueado. Fale com o gestor.');
+  // registra no banco (sincroniza com o servidor) quando a conta entrou pela primeira vez e a última
+  const agora = new Date().toISOString(), primeiro = !u.primeiroAcesso && !u.tutorialVisto;
+  if (!u.primeiroAcesso) u.primeiroAcesso = agora;
+  u.ultimoAcesso = agora;
   sess = { userId: u.id };
   localStorage.setItem(SESS_KEY, JSON.stringify(sess));
+  salvar();
   if (location.hash && location.hash !== '#/') location.hash = '#/'; else render();
-  if (typeof tutorialAuto === 'function') tutorialAuto();
+  if (primeiro && typeof tutorialAuto === 'function') tutorialAuto();
 }
 function sair() { sess = null; localStorage.removeItem(SESS_KEY); history.replaceState(null, '', location.pathname); render(); }
 
@@ -1313,7 +1398,7 @@ function telaObras() {
   shell('Obras', role() === 'cli' ? eu().nome + ' · suas obras' : 'Carteira de obras', `
     <div class="toolbar oc-bar">
       <div class="seg">${[['andamento', 'Em andamento'], ['concluida', 'Concluídas'], ['todas', 'Todas']].map(([k, n]) => `<button class="${filtroObras === k ? 'on' : ''}" onclick="filtroObras='${k}';telaObras()">${n}<small>${cont(k)}</small></button>`).join('')}</div>
-      <div class="search">${I.search}<input class="in" placeholder="Buscar por nome ou cliente" value="${esc(buscaObras)}" oninput="buscaObras=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{telaObras();const i=$('.search input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)"></div>
+      <div class="search">${I.search}<input class="in" placeholder="Buscar por nome ou cliente" value="${esc(buscaObras)}" oninput="buscaObras=this.value;clearTimeout(window._t);window._t=setTimeout(()=>refiltrar(telaObras),250)"></div>
     </div>
     <div class="oc-grid">${lista.map((o, i) => cardObra(o, stats(o), i)).join('') || `<div class="card empty" style="grid-column:1/-1">${I.obras}<br>Nenhuma obra encontrada${q ? ' para “' + esc(buscaObras) + '”' : ''}.</div>`}</div>
     ${role() === 'admin' ? `<button class="btn fab oc-fab" onclick="go('#/nova-obra')">${I.plus} Nova obra</button>` : ''}
@@ -1493,9 +1578,9 @@ function alternarNovoCli(sel) {
   box.hidden = !on; sel.form.ncNome.required = on;
   if (on) sel.form.ncNome.focus();
 }
-function excluirObra(id) {
+async function excluirObra(id) {
   const n = db.diarios.filter(d => d.obraId === id).length;
-  if (!confirm(`Excluir esta obra e ${n} diário(s)? Não dá para desfazer.`)) return;
+  if (!(await perguntar(`Excluir esta obra e ${n} diário(s)? Não dá para desfazer.`, { titulo: 'Excluir obra', ok: 'Excluir', perigo: true }))) return;
   db.obras = db.obras.filter(o => o.id !== id); db.diarios = db.diarios.filter(d => d.obraId !== id);
   salvar(); toast('Obra excluída'); go('#/obras');
 }
@@ -1616,11 +1701,11 @@ function verFoto(i, doDraft, diarioId) {
   const src = doDraft ? draft.fotos[i] : db.diarios.find(d => d.id === diarioId).fotos[i];
   const lb = document.createElement('div'); lb.className = 'lb'; lb.innerHTML = `<img src="${src}" alt="">`; lb.onclick = () => lb.remove(); document.body.appendChild(lb);
 }
-function salvarDiario() {
+async function salvarDiario() {
   if (!draft.equipe.length) return toast('Marque quem trabalhou na obra hoje');
   if (!draft.atividades.trim()) return toast('Descreva os serviços executados');
   const dup = db.diarios.find(d => d.obraId === draft.obraId && d.data === draft.data && d.id !== draft.id);
-  if (dup && !confirm('Já existe um diário desta obra nesse dia. Salvar mesmo assim?')) return;
+  if (dup && !(await perguntar('Já existe um diário desta obra nesse dia. Salvar mesmo assim?', { titulo: 'Diário repetido', ok: 'Salvar mesmo assim' }))) return;
   const av = lerAvanco($('#avBloco .av-bloco'));
   if (av.manual && !av.motivo) return toast('Explique o motivo do ajuste manual do avanço');
   avDraft(av);
@@ -1631,8 +1716,8 @@ function salvarDiario() {
   if (!salvar()) return;
   draft = null; toast('Diário salvo'); location.replace('#/diario/' + d.id);
 }
-function excluirDiario(id) {
-  if (!confirm('Excluir este diário? Não dá para desfazer.')) return;
+async function excluirDiario(id) {
+  if (!(await perguntar('Excluir este diário? Não dá para desfazer.', { titulo: 'Excluir diário', ok: 'Excluir', perigo: true }))) return;
   const d = db.diarios.find(x => x.id === id); db.diarios = db.diarios.filter(x => x.id !== id); salvar(); draft = null; toast('Diário excluído'); go('#/obra/' + d.obraId);
 }
 
@@ -1764,7 +1849,7 @@ function telaEquipe() {
       ${kpi(I.boss, 'Média por pessoa', null, '', comHoras ? fmtN(totMes / comHoras) + ' h' : '—', 'no mês, entre quem trabalhou', 'tom-orange', 3)}
     </div>
     <div class="toolbar">
-      <div class="search">${I.search}<input class="in" placeholder="Buscar nome ou cargo" value="${esc(buscaEq)}" oninput="buscaEq=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{telaEquipe();const i=$('.search input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)"></div>
+      <div class="search">${I.search}<input class="in" placeholder="Buscar nome ou cargo" value="${esc(buscaEq)}" oninput="buscaEq=this.value;clearTimeout(window._t);window._t=setTimeout(()=>refiltrar(telaEquipe),250)"></div>
       <button class="btn glass" onclick="gerirCargos()">${I.cfg} Funções</button>
       <button class="btn" onclick="novoFunc()">${I.plus} Novo funcionário</button>
     </div>
@@ -1805,12 +1890,15 @@ function gerirCargos() {
   document.querySelector('.sheet-bg')?.remove();
   const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.onclick = e => { if (e.target === bg) bg.remove(); };
   const uso = c => db.funcionarios.filter(f => f.ativo && f.cargo === c).length;
-  bg.innerHTML = `<form class="sheet" onsubmit="addCargo(event)"><div class="grab"></div><h3>Funções de trabalho</h3>
-    <p class="muted small" style="margin:0 0 16px">As funções que aparecem ao cadastrar ou editar um funcionário.</p>
-    <div class="list" style="margin-bottom:16px">${listaCargos().map(c => `<div class="li"><div class="grow"><div class="t">${esc(c)}</div><div class="muted small">${plural(uso(c), 'funcionário', 'funcionários')}</div></div>
-      <button type="button" class="btn danger" data-c="${esc(c)}" onclick="delCargo(this.dataset.c)">Excluir</button></div>`).join('') || '<div class="muted small">Nenhuma função cadastrada.</div>'}</div>
-    <label class="f"><span>Nova função</span><input class="in" name="cargo" required placeholder="Ex.: Soldador"></label>
-    <button class="btn block">${I.plus} Adicionar função</button></form>`;
+  const cs = listaCargos();
+  bg.innerHTML = `<form class="sheet sheet-lg cargos" onsubmit="addCargo(event)"><div class="grab"></div>
+    <div class="cg-top"><div><h3>Funções de trabalho</h3><p class="muted small" style="margin:0">Aparecem ao cadastrar ou editar um funcionário.</p></div>
+      <button type="button" class="ico-x" aria-label="Fechar" onclick="this.closest('.sheet-bg').remove()">✕</button></div>
+    <div class="cg-add"><input class="in" name="cargo" required autocomplete="off" enterkeyhint="done" placeholder="Nova função (ex.: Soldador)"><button class="btn">${I.plus}<span>Adicionar</span></button></div>
+    <div class="cg-cont muted small">${plural(cs.length, 'função cadastrada', 'funções cadastradas')}</div>
+    <div class="cg-lista">${cs.map(c => { const n = uso(c); return `<div class="cg-li"><span class="cg-ini">${esc(c.trim().charAt(0).toUpperCase())}</span>
+      <div class="grow"><div class="t">${esc(c)}</div><div class="muted small">${n ? plural(n, 'funcionário', 'funcionários') : 'Sem funcionários'}</div></div>
+      <button type="button" class="cg-del" aria-label="Excluir ${esc(c)}" title="Excluir" data-c="${esc(c)}" onclick="delCargo(this.dataset.c)">${I.trash}</button></div>`; }).join('') || '<div class="muted small" style="padding:14px 4px">Nenhuma função cadastrada ainda.</div>'}</div></form>`;
   document.body.appendChild(bg);
 }
 function addCargo(e) {
@@ -1818,10 +1906,10 @@ function addCargo(e) {
   const cs = listaCargos(); if (cs.some(x => x.toLowerCase() === c.toLowerCase())) return toast('Essa função já existe');
   db.cargos = [...cs, c]; salvar(); toast('Função adicionada'); gerirCargos(); if (location.hash === '#/equipe') telaEquipe();
 }
-function delCargo(c) {
+async function delCargo(c) {
   const n = db.funcionarios.filter(f => f.ativo && f.cargo === c).length;
-  if (n) return alert(`Não dá para excluir "${c}": ${n === 1 ? '1 funcionário ativo usa' : n + ' funcionários ativos usam'} essa função. Troque a função deles antes.`);
-  if (!confirm(`Excluir a função "${c}"?`)) return;
+  if (n) return avisar(`Não dá para excluir "${c}": ${n === 1 ? '1 funcionário ativo usa' : n + ' funcionários ativos usam'} essa função. Troque a função deles antes.`, 'Função em uso');
+  if (!(await perguntar(`Excluir a função "${c}"?`, { titulo: 'Excluir função', ok: 'Excluir', perigo: true }))) return;
   db.cargos = listaCargos().filter(x => x !== c); salvar(); toast('Função excluída'); gerirCargos(); if (location.hash === '#/equipe') { cargoEq = ''; telaEquipe(); }
 }
 function editFunc(id) {
@@ -1841,9 +1929,9 @@ function salvarFunc(e, id) {
   db.usuarios.filter(u => u.funcId === f.id).forEach(u => { u.nome = f.nome; });
   salvar(); document.querySelector('.sheet-bg')?.remove(); toast('Funcionário atualizado'); render();
 }
-function removerFunc(id) {
+async function removerFunc(id) {
   const f = db.funcionarios.find(x => x.id === id);
-  if (!confirm(`Remover ${f.nome} do cadastro?\n\nEle some da equipe e perde o acesso ao app. As horas já apontadas nos diários continuam nos relatórios.`)) return;
+  if (!(await perguntar(`Remover ${f.nome} do cadastro?\n\nEle some da equipe e perde o acesso ao app. As horas já apontadas nos diários continuam nos relatórios.`, { titulo: 'Remover funcionário', ok: 'Remover', perigo: true }))) return;
   f.ativo = false; db.usuarios.filter(u => u.funcId === f.id).forEach(u => { u.ativo = false; });
   salvar(); document.querySelector('.sheet-bg')?.remove(); toast('Funcionário removido'); go('#/equipe');
 }
@@ -1924,13 +2012,13 @@ async function enviarAcesso(id) {
   const u = db.usuarios.find(x => x.id === id);
   const txt = `Olá, ${u.nome}! Seu acesso ao Diário de Obra — ${db.empresa}:\n\nLink: ${location.origin + location.pathname}\nUsuário: ${u.login}\nSenha: ${u.senha}\n\nNo celular, abra o link e toque em "Instalar" (no iPhone, use o Safari).`;
   try { if (navigator.share) { await navigator.share({ title: 'Acesso ao Diário de Obra', text: txt }); return; } } catch (e) { if (e.name === 'AbortError') return; }
-  try { await navigator.clipboard.writeText(txt); toast('Acesso copiado. Cole no WhatsApp ou e-mail.'); } catch (e) { prompt('Copie o texto:', txt); }
+  try { await navigator.clipboard.writeText(txt); toast('Acesso copiado. Cole no WhatsApp ou e-mail.'); } catch (e) { mostrarTexto('Copie o acesso', txt); }
 }
-function excluirUsuario(id) {
+async function excluirUsuario(id) {
   const u = db.usuarios.find(x => x.id === id);
   if (id === sess.userId) return toast('Você não pode excluir o próprio acesso');
   if (u.perfil === 'cli' && db.obras.some(o => o.clienteId === id)) return toast('Este cliente tem obras vinculadas. Bloqueie o acesso em vez de excluir.');
-  if (!confirm(`Excluir o acesso de ${u.nome}? Os diários lançados por ele continuam salvos.`)) return;
+  if (!(await perguntar(`Excluir o acesso de ${u.nome}? Os diários lançados por ele continuam salvos.`, { titulo: 'Excluir acesso', ok: 'Excluir', perigo: true }))) return;
   db.usuarios = db.usuarios.filter(x => x.id !== id); salvar(); toast('Acesso excluído'); go('#/acessos');
 }
 
@@ -1975,11 +2063,17 @@ function telaAjustes() {
 function verAbertura() { sessionStorage.removeItem('diarioObra.abertura'); location.reload(); }
 function salvarAjustes(e) { e.preventDefault(); const fd = new FormData(e.target); db.empresa = fd.get('empresa').trim(); db.demo = fd.get('demo') === 'on'; db.jornada = +String(fd.get('jornada')).replace(',', '.') || 9; salvar(); toast('Ajustes salvos'); }
 function trocarSenha() {
-  const u = eu(), atual = prompt('Senha atual:'); if (atual === null) return;
+  abrirFolha(`<form class="sheet" onsubmit="salvarSenha(event)"><div class="grab"></div><h3>Trocar senha</h3>
+    <label class="f"><span>Senha atual</span><input class="in" type="password" name="atual" autocomplete="current-password" required></label>
+    <label class="f"><span>Nova senha</span><input class="in" type="password" name="nova" autocomplete="new-password" minlength="4" required placeholder="Mínimo 4 caracteres"></label>
+    <div class="dlg-bt"><button type="button" class="btn sec2" onclick="document.querySelector('.sheet-bg').remove()">Cancelar</button><button class="btn">Salvar senha</button></div></form>`);
+  setTimeout(() => document.querySelector('.sheet [name=atual]')?.focus(), 60);
+}
+function salvarSenha(e) {
+  e.preventDefault(); const u = eu(), atual = e.target.atual.value, nova = e.target.nova.value.trim();
   if (atual !== u.senha) return toast('Senha atual incorreta');
-  const nova = prompt('Nova senha (mínimo 4 caracteres):'); if (nova === null) return;
-  if (nova.trim().length < 4) return toast('A senha precisa ter pelo menos 4 caracteres');
-  u.senha = nova.trim(); salvar(); toast('Senha alterada');
+  if (nova.length < 4) return toast('A senha precisa ter pelo menos 4 caracteres');
+  u.senha = nova; salvar(); document.querySelector('.sheet-bg')?.remove(); toast('Senha alterada');
 }
 function baixar(nome, conteudo, tipo) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([conteudo], { type: tipo })); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
 function exportar() { baixar('diario-obra-backup-' + hoje() + '.json', JSON.stringify(db), 'application/json'); }
@@ -1991,14 +2085,14 @@ function exportarCSV() {
 }
 function importar(file) {
   if (!file) return; const r = new FileReader();
-  r.onload = () => { try { const d = JSON.parse(r.result); if (!d.obras || !d.diarios || !d.funcionarios || !d.usuarios) throw 0; if (!confirm('Substituir todos os dados deste aparelho pelo backup?')) return; db = d; salvar(); toast('Backup importado'); if (!eu()) sair(); else render(); } catch (e) { toast('Arquivo inválido'); } };
+  r.onload = async () => { try { const d = JSON.parse(r.result); if (!d.obras || !d.diarios || !d.funcionarios || !d.usuarios) throw 0; if (!(await perguntar('Substituir todos os dados deste aparelho pelo backup?', { titulo: 'Importar backup', ok: 'Substituir', perigo: true }))) return; db = d; salvar(); toast('Backup importado'); if (!eu()) sair(); else render(); } catch (e) { toast('Arquivo inválido'); } };
   r.readAsText(file);
 }
-function comecarDoZero() {
-  if (!confirm('Apagar TODAS as obras, diários, funcionários e acessos? Fica só o seu usuário. Se o app estiver conectado ao servidor, isso vale para todos os aparelhos.')) return;
+async function comecarDoZero() {
+  if (!(await perguntar('Apagar TODAS as obras, diários, funcionários e acessos? Fica só o seu usuário. Se o app estiver conectado ao servidor, isso vale para todos os aparelhos.', { titulo: 'Começar do zero', ok: 'Apagar tudo', perigo: true }))) return;
   db = { empresa: db.empresa, demo: false, usuarios: [eu()], funcionarios: [], obras: [], diarios: [] }; salvar(); toast('Sistema zerado'); go('#/');
 }
-function restaurar() { if (!confirm('Apagar todos os dados e voltar ao exemplo?')) return; db = exemplo(); salvar(); toast('Dados de demonstração restaurados'); sair(); }
+async function restaurar() { if (!(await perguntar('Apagar todos os dados e voltar ao exemplo?', { titulo: 'Voltar ao exemplo', ok: 'Apagar e voltar', perigo: true }))) return; db = exemplo(); salvar(); toast('Dados de demonstração restaurados'); sair(); }
 
 /* ---------- instalação (PWA) ---------- */
 let deferredPrompt = null;

@@ -164,18 +164,18 @@ async function conectarServidor(e) {
   localStorage.setItem(SRV_KEY, JSON.stringify({ url: fd.get('url').trim(), key: fd.get('key').trim() }));
   try {
     const tem = await api('registros?select=id&limit=1');
-    if (tem.length && !confirm('O servidor já tem dados. Os dados deste aparelho serão substituídos pelos do servidor. Continuar?')) throw new Error('cancelado');
+    if (tem.length && !(await perguntar('O servidor já tem dados. Os dados deste aparelho serão substituídos pelos do servidor. Continuar?', { titulo: 'Conectar ao servidor', ok: 'Continuar' }))) throw new Error('cancelado');
     sync = { iniciado: false, enviado: {}, fila: {}, ultimo: null, quando: null }; salvarSync();
     await sincronizar();
     toast(tem.length ? 'Conectado: dados baixados do servidor' : 'Conectado: dados enviados ao servidor');
     render();
   } catch (err) {
     if (antigo) localStorage.setItem(SRV_KEY, antigo); else localStorage.removeItem(SRV_KEY);
-    if (err.message !== 'cancelado') alert('Não foi possível conectar: ' + err.message + '\n\nConfira a URL, a chave e se o script supabase.sql foi executado.');
+    if (err.message !== 'cancelado') avisar('Não foi possível conectar: ' + err.message + '\n\nConfira a URL, a chave e se o script supabase.sql foi executado.', 'Erro ao conectar');
   }
 }
-function desconectarServidor() {
-  if (!confirm('Desconectar este aparelho? Os dados ficam salvos aqui, mas param de sincronizar.')) return;
+async function desconectarServidor() {
+  if (!(await perguntar('Desconectar este aparelho? Os dados ficam salvos aqui, mas param de sincronizar.', { titulo: 'Desconectar', ok: 'Desconectar', perigo: true }))) return;
   localStorage.removeItem(SRV_KEY); sync = { iniciado: false, enviado: {}, fila: {}, ultimo: null, quando: null }; salvarSync(); setEstado('off'); render();
 }
 
