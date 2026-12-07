@@ -1,5 +1,5 @@
 // Service worker: deixa o app abrir sem internet depois da primeira visita.
-const CACHE = 'diario-obra-v13';
+const CACHE = 'diario-obra-v14';
 const ARQUIVOS = [
   './', './index.html', './manifest.webmanifest', './config.js', './sync.js', './abertura.js', './graficos.js', './marca/maxserv-logo.svg', './marca/maxserv-logo-negativo.svg',
   './icons/icon-192.png', './icons/icon-512.png',

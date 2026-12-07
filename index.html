@@ -315,6 +315,12 @@ a.hb-r:hover{background:var(--hover)}
 .obra-f b{color:var(--ink);font-variant-numeric:tabular-nums;font-size:14px;display:block}
 .obra-f .neg{color:var(--bad2)}
 
+/* novo cliente dentro do cadastro da obra */
+.novo-cli{background:var(--card2);border:1px dashed var(--line2);border-radius:14px;padding:14px 14px 2px;margin:-2px 0 14px;animation:sobe .3s ease both}
+.novo-cli-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.novo-cli-h svg{width:18px;height:18px;color:var(--accent)}
+.novo-cli .in{background:var(--card)}
+
 /* aba Obras: resumo no topo, filtro segmentado e cartões */
 .hero-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:20px;background:rgba(255,255,255,.1);border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 .hero-stats>div{background:rgba(28,28,30,.55);padding:12px 14px;min-width:0;backdrop-filter:blur(6px)}
@@ -660,7 +666,7 @@ const diaSemana = s => new Date(s + 'T12:00').toLocaleDateString('pt-BR', { week
 const iniciais = n => n.split(' ').filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase();
 const horasPessoa = e => Math.max(0, toMin(e.saida) - toMin(e.entrada) - (+e.intervalo || 0)) / 60;
 const horasDiario = d => d.equipe.reduce((t, e) => t + horasPessoa(e), 0);
-function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+function toast(msg, ms = 2600) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms); }
 
 const I = {
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
@@ -1265,6 +1271,7 @@ function formObra(id) {
   if (!o) return go('#/obras');
   const clientes = db.usuarios.filter(u => u.perfil === 'cli').sort((a, b) => a.nome.localeCompare(b.nome));
   const encs = db.usuarios.filter(u => u.perfil === 'enc' && u.ativo).sort((a, b) => a.nome.localeCompare(b.nome));
+  const novoCli = !id && !clientes.length;
   shell(id ? 'Editar obra' : 'Nova obra', id ? o.orcamento : 'Cadastro de centro de custo', `
     <form class="card" onsubmit="salvarObra(event,'${id || ''}')">
       <div class="two">
@@ -1273,15 +1280,23 @@ function formObra(id) {
       </div>
       <label class="f"><span>Nome do projeto</span><input class="in" name="nome" required value="${esc(o.nome)}"></label>
       <div class="two">
-        <label class="f"><span>Cliente</span><select class="in" name="clienteId" required><option value="">Selecione…</option>${clientes.map(c => `<option value="${c.id}" ${o.clienteId === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></label>
+        <label class="f"><span>Cliente</span><select class="in" name="clienteId" required onchange="alternarNovoCli(this)"><option value="">Selecione…</option><option value="__novo" ${novoCli ? 'selected' : ''}>+ Cadastrar novo cliente</option>${clientes.map(c => `<option value="${c.id}" ${o.clienteId === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></label>
         <label class="f"><span>Local</span><input class="in" name="local" value="${esc(o.local)}"></label>
+      </div>
+      <div class="novo-cli" id="novoCli" ${novoCli ? '' : 'hidden'}>
+        <div class="novo-cli-h">${I.client}<b>Novo cliente</b><span class="muted small">o acesso dele é criado junto com a obra</span></div>
+        <label class="f"><span>Nome do cliente / empresa</span><input class="in" name="ncNome" ${novoCli ? 'required' : ''} placeholder="Ex.: Indústria Delta" oninput="const l=this.form.ncLogin;if(!l.dataset.mexeu)l.value=sugerirLogin(this.value)"></label>
+        <div class="two">
+          <label class="f"><span>Usuário (login)</span><input class="in" name="ncLogin" autocapitalize="none" spellcheck="false" oninput="this.dataset.mexeu=1"></label>
+          <label class="f"><span>Senha</span><div class="row" style="gap:6px"><input class="in" name="ncSenha" value="${gerarSenha()}"><button type="button" class="btn sm sec2" title="Gerar nova senha" onclick="this.previousElementSibling.value=gerarSenha()">↻</button></div></label>
+        </div>
       </div>
       <div class="two">
         <label class="f"><span>Início</span><input class="in" name="inicio" type="date" required value="${o.inicio}"></label>
         <label class="f"><span>Prazo final</span><input class="in" name="prazo" type="date" required value="${o.prazo}"></label>
       </div>
       <label class="f"><span>Situação</span><select class="in" name="status"><option value="andamento">Em andamento</option><option value="concluida" ${o.status === 'concluida' ? 'selected' : ''}>Concluída</option></select></label>
-      <p class="muted small" style="margin-top:-4px">${clientes.length ? 'O cliente acessa com o próprio usuário e senha e só vê as obras dele.' : 'Nenhum cliente cadastrado ainda: crie em <a href="#/novo-usuario/cli">Acessos → Clientes</a>.'}</p>
+      <p class="muted small" style="margin-top:-4px">O cliente acessa com o próprio usuário e senha e só vê as obras dele.</p>
       <label class="f"><span>Encarregados com acesso</span></label>
       <div class="list" style="box-shadow:none;border:1px solid var(--line)">${encs.map(u => u.obras === 'todas'
         ? `<div class="li"><span class="grow">${esc(u.nome)}</span><span class="muted small">todas as obras</span></div>`
@@ -1293,16 +1308,36 @@ function formObra(id) {
 function salvarObra(e, id) {
   e.preventDefault();
   const fd = new FormData(e.target), encSel = fd.getAll('enc'); fd.delete('enc');
+  const nc = { nome: (fd.get('ncNome') || '').trim(), login: (fd.get('ncLogin') || '').trim().toLowerCase().replace(/\s+/g, ''), senha: (fd.get('ncSenha') || '').trim() };
+  ['ncNome', 'ncLogin', 'ncSenha'].forEach(k => fd.delete(k));
   const f = Object.fromEntries(fd); f.horasOrcadas = +f.horasOrcadas;
-  f.cliente = db.usuarios.find(u => u.id === f.clienteId)?.nome || '';
   if (f.prazo < f.inicio) return toast('O prazo deve ser depois do início');
   if (db.obras.some(o => o.orcamento === f.orcamento.trim() && o.id !== id)) return toast('Já existe obra com esse nº de orçamento');
+  let cliNovo = null;
+  if (f.clienteId === '__novo') {
+    if (!nc.nome) return toast('Informe o nome do novo cliente');
+    const igual = db.usuarios.find(u => u.perfil === 'cli' && u.nome.trim().toLowerCase() === nc.nome.toLowerCase());
+    if (igual) f.clienteId = igual.id;
+    else {
+      if (nc.senha.length < 4) return toast('A senha do cliente precisa ter pelo menos 4 caracteres');
+      if (!nc.login) nc.login = sugerirLogin(nc.nome);
+      if (db.usuarios.some(u => u.login === nc.login)) return toast('Esse usuário já existe, escolha outro para o cliente');
+      cliNovo = { id: uid(), perfil: 'cli', nome: nc.nome, login: nc.login, senha: nc.senha, ativo: true };
+      db.usuarios.push(cliNovo); f.clienteId = cliNovo.id;
+    }
+  }
+  f.cliente = db.usuarios.find(u => u.id === f.clienteId)?.nome || '';
   f.orcamento = f.orcamento.trim();
   if (id) Object.assign(db.obras.find(o => o.id === id), f); else { f.id = uid(); db.obras.push(f); id = f.id; }
   db.usuarios.filter(u => u.perfil === 'enc' && Array.isArray(u.obras)).forEach(u => {
     u.obras = u.obras.filter(x => x !== id); if (encSel.includes(u.id)) u.obras.push(id);
   });
-  if (salvar()) { toast('Obra salva'); go('#/obra/' + id); }
+  if (salvar()) { toast(cliNovo ? `Obra salva · cliente criado (usuário ${cliNovo.login}, senha ${cliNovo.senha})` : 'Obra salva', cliNovo ? 6000 : undefined); go('#/obra/' + id); }
+}
+function alternarNovoCli(sel) {
+  const box = document.getElementById('novoCli'), on = sel.value === '__novo';
+  box.hidden = !on; sel.form.ncNome.required = on;
+  if (on) sel.form.ncNome.focus();
 }
 function excluirObra(id) {
   const n = db.diarios.filter(d => d.obraId === id).length;
