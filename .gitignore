@@ -3,3 +3,6 @@ transcricao/
 .claude/
 *.ogg
 *.wav
+
+# Pacote de demonstração gerado (demonstracao/montar.sh)
+dist-demo/

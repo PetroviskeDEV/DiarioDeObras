@@ -65,8 +65,9 @@
   function montar() {
     raiz = document.createElement('div'); raiz.id = 'tut';
     raiz.innerHTML = `<div class="tut-b"></div><div class="tut-b"></div><div class="tut-b"></div><div class="tut-b"></div><div class="tut-b tut-tampa"></div>
-      <div class="tut-luz"></div><div class="tut-card" role="dialog" aria-live="polite"></div>`;
+      <div class="tut-luz"></div><div class="tut-card tut-saindo" role="dialog" aria-live="polite"><div class="tut-prog"><i></i></div><div class="tut-corpo"></div></div>`;
     document.body.appendChild(raiz);
+    requestAnimationFrame(() => raiz && raiz.classList.add('tut-on')); // escurece a tela suavemente
     raiz.querySelector('.tut-card').addEventListener('click', e => {
       const a = e.target.closest('[data-a]'); if (!a) return;
       if (a.dataset.a === 'prox') proximo(true); else if (a.dataset.a === 'volta') voltar(); else fechar();
@@ -91,25 +92,30 @@
 
   async function mostrar(dir = 1) {
     if (!T) return;
-    const p = T.ps[T.i], n = T.i;
+    const p = T.ps[T.i], n = T.i, card = raiz.querySelector('.tut-card');
+    // troca suave: o cartão some, o destaque desliza até o próximo ponto e o cartão volta já no lugar novo
+    if (!card.classList.contains('tut-saindo')) { card.classList.add('tut-saindo'); await espera(180); if (!T || T.i !== n) return; }
     if (p.rota && location.hash !== p.rota && !(p.rota === '#/' && !location.hash)) { location.hash = p.rota; await espera(350); }
     let el = p.sel ? await aguardar(p.sel, 1500) : null;
     if (!T || T.i !== n) return;
     if (p.sel && !el && p.opcional) { T.i += dir; if (T.i < 0 || T.i >= T.ps.length) return fechar(); return mostrar(dir); }
     ultimoAlvo = el;
-    if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); await espera(380); }
+    if (el) {
+      const r = el.getBoundingClientRect(), visivel = r.top >= 70 && r.bottom <= innerHeight - 90;
+      if (!visivel) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); await espera(420); }
+    }
     if (!T || T.i !== n) return;
     raiz.classList.toggle('tut-toque', !!(p.toque && el));
-    const card = raiz.querySelector('.tut-card'), tot = T.ps.length;
-    card.innerHTML = `<div class="tut-prog"><i style="width:${Math.round(100 * (n + 1) / tot)}%"></i></div>
-      <small class="tut-n">Passo ${n + 1} de ${tot}</small>
+    const tot = T.ps.length;
+    card.querySelector('.tut-prog i').style.width = Math.round(100 * (n + 1) / tot) + '%';
+    card.querySelector('.tut-corpo').innerHTML = `<small class="tut-n">Passo ${n + 1} de ${tot}</small>
       <h3>${p.titulo}</h3><p>${p.texto}</p>
       ${p.toque && el ? '<p class="tut-dica"><span class="tut-dedo"></span>Toque no destaque para continuar</p>' : ''}
       <div class="tut-bt">${p.fim ? '' : '<button class="tut-pular" data-a="fechar">Pular</button>'}<span class="grow"></span>
         ${n > 0 ? '<button class="btn sm sec2" data-a="volta">Voltar</button>' : ''}
         <button class="btn sm" data-a="prox">${p.fim ? 'Começar a usar' : p.toque && el ? 'Abrir' : 'Próximo'}</button></div>`;
     posicionar();
-    card.classList.remove('tut-in'); void card.offsetWidth; card.classList.add('tut-in');
+    void card.offsetWidth; card.classList.remove('tut-saindo');
     card.querySelector('[data-a="prox"]').focus({ preventScroll: true });
   }
 
@@ -151,7 +157,8 @@
   }
   function voltar() { if (!T || T.i === 0) return; T.i--; mostrar(-1); }
   function fechar(semMarcar) {
-    if (raiz) raiz.remove(); raiz = null; const tinha = !!T; T = null; ultimoAlvo = null;
+    if (raiz) { const r = raiz; r.classList.remove('tut-on'); r.style.pointerEvents = 'none'; r.querySelectorAll('.tut-b').forEach(b => b.style.pointerEvents = 'none'); setTimeout(() => r.remove(), 260); }
+    raiz = null; const tinha = !!T; T = null; ultimoAlvo = null;
     if (semMarcar || !tinha) return;
     const u = eu(); if (u && !u.tutorialVisto) { u.tutorialVisto = new Date().toISOString(); salvar(); }
   }
@@ -171,17 +178,17 @@
 
   const css = document.createElement('style');
   css.textContent = `
-#tut{position:fixed;inset:0;z-index:9000;pointer-events:none}
+#tut{position:fixed;inset:0;z-index:9000;pointer-events:none;opacity:0;transition:opacity .25s ease}
+#tut.tut-on{opacity:1}
 #tut .tut-b{position:fixed;pointer-events:auto;background:transparent}
-#tut .tut-luz{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,10,14,.68),0 0 0 2px var(--accent);transition:all .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#tut .tut-luz{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,10,14,.68),0 0 0 2px var(--accent);transition:left .45s cubic-bezier(.22,1,.36,1),top .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1);will-change:left,top,width,height;pointer-events:none}
 #tut.tut-centro .tut-luz{box-shadow:0 0 0 9999px rgba(8,10,14,.72)}
 #tut.tut-toque .tut-luz{animation:tutPulsa 1.4s ease-in-out infinite}
 @keyframes tutPulsa{50%{box-shadow:0 0 0 9999px rgba(8,10,14,.68),0 0 0 6px color-mix(in srgb,var(--accent) 55%,transparent)}}
-#tut .tut-card{position:fixed;pointer-events:auto;width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border-radius:16px;padding:16px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.4);border:1px solid var(--line);transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1)}
-#tut .tut-card.tut-in{animation:tutEntra .3s ease both}
-@keyframes tutEntra{from{opacity:0;transform:translateY(8px) scale(.98)}}
+#tut .tut-card{position:fixed;pointer-events:auto;width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border-radius:16px;padding:16px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.4);border:1px solid var(--line);transition:opacity .28s ease .12s,transform .34s cubic-bezier(.22,1,.36,1) .12s;will-change:opacity,transform}
+#tut .tut-card.tut-saindo{opacity:0;transform:translateY(6px) scale(.985);transition:opacity .16s ease,transform .16s ease;pointer-events:none}
 #tut .tut-prog{height:4px;border-radius:99px;background:var(--track);overflow:hidden;margin-bottom:10px}
-#tut .tut-prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .35s}
+#tut .tut-prog i{display:block;width:0;height:100%;background:var(--accent);border-radius:99px;transition:width .5s cubic-bezier(.22,1,.36,1)}
 #tut .tut-n{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 #tut h3{margin:4px 0 6px;font-size:17px;font-weight:800;letter-spacing:-.01em}
 #tut p{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--ink2)}
@@ -191,7 +198,7 @@
 #tut .tut-bt{display:flex;align-items:center;gap:8px}
 #tut .tut-pular{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px 2px}
 #tut .tut-pular:hover{color:var(--ink)}
-@media (prefers-reduced-motion:reduce){#tut .tut-luz,#tut .tut-card{transition:none}#tut.tut-toque .tut-luz,#tut .tut-dedo{animation:none}}`;
+@media (prefers-reduced-motion:reduce){#tut,#tut .tut-luz,#tut .tut-card,#tut .tut-card.tut-saindo{transition:none}#tut.tut-toque .tut-luz,#tut .tut-dedo{animation:none}}`;
   document.head.appendChild(css);
 
   // abriu o app já logado e ainda não viu o tutorial
